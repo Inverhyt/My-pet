@@ -380,22 +380,31 @@ function assetUrl(path) {
     },
     orange_pond: {
       spots: {
-        trough: { x: 420, y: 700, r: 80, stand: { x: 420, y: 790 }, action: "eat", label: "eat" },
-        basin:  { x: 520, y: 700, r: 80, stand: { x: 520, y: 790 }, action: "drink", label: "drink" },
-        bed:    { x: 760, y: 300, r: 86, stand: { x: 760, y: 390 }, sleep: { x: 760, y: 300 }, action: "nap", label: "nap" },
+        trough: { x: 300, y: 340, r: 80, stand: { x: 330, y: 400 }, face: "left", action: "eat", label: "eat" },
+        basin:  { x: 520, y: 700, r: 200, stand: { x: 540, y: 640 }, via: { x: 545, y: 530 }, face: "left", action: "drink", label: "drink" },
+        bed:    { x: 760, y: 300, r: 90, stand: { x: 760, y: 400 }, sleep: { x: 760, y: 300 }, nap: { x: 758, y: 332, flip: false }, action: "nap", label: "nap" },
       },
       park: false,
-      pool: null,
-      beach: null,
-      oranges: null,
+      pool: { cx: 520, cy: 705, rx: 310, ry: 120 },
+      beach: { x: 545, y: 555, rx: 70, ry: 38 },
+      shoreGate: { x0: 475, x1: 615, y0: 510, y1: 625 },
+      shoreLand: { x: 545, y: 530 },
+      shoreWater: { x: 540, y: 625 },
+      rockPad: { rx: 48, ry: 42 },
+      oranges: [
+        { x: 249, y: 640 }, { x: 349, y: 655 }, { x: 390, y: 745 },
+        { x: 490, y: 745 }, { x: 648, y: 691 },
+      ],
       walk: { x0: 160, y0: 170, x1: 860, y1: 850 },
       blockers: [
-        { id: "care-bed", x: 760, y: 300, key: "home_bed" },
-        { id: "care-water", x: 520, y: 700, key: "home_water" },
-        { id: "care-food", x: 420, y: 700, key: "home_food" },
-        { id: "home-play", x: 260, y: 260, key: "home_play" },
+        { id: "care-bed", x: 760, y: 300, rx: 70, ry: 45 },
+        { id: "capy-reeds", x: 300, y: 300, rx: 110, ry: 70 },
       ],
-      start: { x: 512, y: 520 },
+      fronts: [{ key: "front_capy_bed", x: 690, y: 318, base: 360 }],
+      plays: [
+        { id: "swim", kind: "swim", x: 520, y: 700, r: 200, stand: { x: 545, y: 530 }, in: { x: 540, y: 630 }, pts: [{ x: 400, y: 680 }, { x: 500, y: 730 }, { x: 620, y: 700 }, { x: 450, y: 720 }], crop: 0, msg: "Splash splash 🍊" },
+      ],
+      start: { x: 512, y: 480 },
     },
     carrot_yard: {
       spots: {
@@ -946,7 +955,7 @@ function assetUrl(path) {
     // Feet origin (0.5, 1): put the body, not the feet, on the sleep spot.
     return scene.toWorld(sleep.x, sleep.y + Math.round(h * 0.42));
   }
-  const FRONT_KEYS = ["front_cat_bed", "front_cat_bowls", "front_dog_bowls", "front_dog_house", "front_dog_pool", "front_duck_box", "front_crow_nest", "front_rat_pot", "front_kiwi_cave", "front_fox_log"];
+  const FRONT_KEYS = ["front_cat_bed", "front_cat_bowls", "front_dog_bowls", "front_dog_house", "front_dog_pool", "front_duck_box", "front_crow_nest", "front_rat_pot", "front_kiwi_cave", "front_fox_log", "front_capy_bed"];
   function fieldSpots() {
     const L = fieldLayout();
     return (L && L.spots) || SPOTS;
@@ -3441,6 +3450,10 @@ function assetUrl(path) {
         if (s.nap.flip != null) this._faceRight = !!s.nap.flip;
         this.showAnim(s.nap.pose || "sleep");
         this.cropBottom(s.nap.crop || 0);
+        if (s.nap.scale && this.sheep && this.fScale) {
+          this._napScale = s.nap.scale;
+          this.sheep.setScale(this.fScale * s.nap.scale);
+        }
         this._napSpot = s;
       } else {
         this.showAnim("sleep");
@@ -3451,6 +3464,10 @@ function assetUrl(path) {
       if (!s) return;
       this._napSpot = null;
       this.cropBottom(0);
+      if (this._napScale) {
+        this._napScale = null;
+        if (this.sheep && this.fScale) this.sheep.setScale(this.fScale);
+      }
       if (s.stand && this.sheep && !this.target) {
         const w = this.toWorld(s.stand.x, s.stand.y);
         this.sheep.x = w.x; this.sheep.y = w.y;
@@ -3587,8 +3604,8 @@ function assetUrl(path) {
     async play_swim(p) {
       this.faceToward(p.in.x);
       await this.hopTo(p.in.x, p.in.y, { pose: "happy", h: 30, dur: 420 });
-      this.showAnim("idle");
-      this.cropBottom(p.crop);
+      this.showAnim(this.hasSwim() ? "swim" : "idle");
+      this.cropBottom(p.crop || 0);
       this.fxRipple(p.in.x, p.in.y - p.crop);
       this.showBubble("quack ♪");
       for (const pt of p.pts) {
