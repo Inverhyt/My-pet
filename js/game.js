@@ -408,21 +408,23 @@ function assetUrl(path) {
     },
     carrot_yard: {
       spots: {
-        trough: { x: 300, y: 310, r: 80, stand: { x: 300, y: 400 }, action: "eat", label: "eat" },
-        basin:  { x: 740, y: 320, r: 80, stand: { x: 740, y: 410 }, action: "drink", label: "drink" },
-        bed:    { x: 740, y: 720, r: 86, stand: { x: 740, y: 810 }, sleep: { x: 740, y: 720 }, action: "nap", label: "nap" },
+        trough: { x: 310, y: 320, r: 70, stand: { x: 385, y: 335 }, via: { x: 400, y: 420 }, face: "left", action: "eat", label: "eat" },
+        basin:  { x: 745, y: 305, r: 60, stand: { x: 808, y: 315 }, via: { x: 800, y: 400 }, face: "left", action: "drink", label: "drink" },
+        bed:    { x: 760, y: 715, r: 90, stand: { x: 700, y: 800 }, sleep: { x: 760, y: 715 }, nap: { x: 758, y: 742, flip: false, scale: 0.75 }, action: "nap", label: "nap" },
       },
-      park: false,
-      pool: null,
-      beach: null,
-      oranges: null,
+      park: false, pool: null, beach: null, oranges: null,
       walk: { x0: 160, y0: 170, x1: 860, y1: 850 },
       blockers: [
-        { id: "care-bed", x: 740, y: 720, key: "home_bed" },
-        { id: "care-water", x: 740, y: 320, key: "home_water" },
-        { id: "care-food", x: 300, y: 310, key: "home_food" },
-        { id: "home-play", x: 280, y: 520, key: "home_play" },
-        { id: "home-extra1", x: 270, y: 740, key: "home_play" },
+        { id: "care-food", x: 310, y: 320, rx: 80, ry: 40 },
+        { id: "care-water", x: 745, y: 305, rx: 55, ry: 40 },
+        { id: "care-bed", x: 760, y: 715, rx: 80, ry: 50 },
+        { id: "sheep-slide", x: 260, y: 500, rx: 110, ry: 50 },
+        { id: "sheep-rocks", x: 270, y: 710, rx: 100, ry: 55 },
+      ],
+      fronts: [{ key: "front_sheep_bed", x: 675, y: 718, base: 800 }],
+      plays: [
+        { id: "slide", kind: "slide", x: 260, y: 500, r: 100, stand: { x: 230, y: 580 }, steps: [{ x: 220, y: 520 }, { x: 250, y: 470 }], end: { x: 385, y: 550 }, off: { x: 420, y: 575 }, msg: "Weee! 🛝" },
+        { id: "rocks", kind: "climb", x: 270, y: 700, r: 90, stand: { x: 360, y: 785 }, steps: [{ x: 300, y: 740 }, { x: 250, y: 700 }, { x: 285, y: 655 }], say: "top of the rocks!", msg: "Rocky climb! 🪨" },
       ],
       start: { x: 512, y: 520 },
     },
@@ -955,7 +957,7 @@ function assetUrl(path) {
     // Feet origin (0.5, 1): put the body, not the feet, on the sleep spot.
     return scene.toWorld(sleep.x, sleep.y + Math.round(h * 0.42));
   }
-  const FRONT_KEYS = ["front_cat_bed", "front_cat_bowls", "front_dog_bowls", "front_dog_house", "front_dog_pool", "front_duck_box", "front_crow_nest", "front_rat_pot", "front_kiwi_cave", "front_fox_log", "front_capy_bed"];
+  const FRONT_KEYS = ["front_cat_bed", "front_cat_bowls", "front_dog_bowls", "front_dog_house", "front_dog_pool", "front_duck_box", "front_crow_nest", "front_rat_pot", "front_kiwi_cave", "front_fox_log", "front_capy_bed", "front_sheep_bed"];
   function fieldSpots() {
     const L = fieldLayout();
     return (L && L.spots) || SPOTS;
@@ -2460,7 +2462,7 @@ function assetUrl(path) {
         puppy_yard: "Tap the doghouse, the pool, the bowls, or the ball",
         cat_garden: "Tap the basket, the bowls, the yarn, or the scratch post",
         orange_pond: "Tap the woven bed, the pond, the oranges, or the cattails",
-        carrot_yard: "Tap the hay nest, the carrot trough, the tub, or the slide",
+        carrot_yard: "Tap the hay nest, the carrot trough, the tub, the slide, or the rocks",
       };
       const hintMsg = HINTS[hintFid] || "Tap the food, water, bed, or a flower";
       const scale = this.fScale || 1;
