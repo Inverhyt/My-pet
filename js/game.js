@@ -184,28 +184,29 @@ function assetUrl(path) {
     },
     pebble_yard: {
       spots: {
-        trough: { x: 750, y: 715, r: 92, stand: { x: 600, y: 730 }, action: "eat", label: "eat" },
-        basin:  { x: 730, y: 305, r: 88, stand: { x: 730, y: 410 }, action: "drink", label: "drink" },
-        bed:    { x: 250, y: 285, r: 90, stand: { x: 250, y: 385 }, sleep: { x: 238, y: 252 }, action: "nap", label: "nap" },
+        trough: { x: 740, y: 730, r: 80, stand: { x: 660, y: 740 }, face: "right", action: "eat", label: "eat" },
+        basin:  { x: 760, y: 320, r: 90, stand: { x: 655, y: 330 }, via: { x: 640, y: 400 }, face: "right", action: "drink", label: "drink" },
+        bed:    { x: 280, y: 310, r: 90, stand: { x: 280, y: 400 }, sleep: { x: 280, y: 310 }, nap: { x: 278, y: 330, flip: false }, action: "nap", label: "nap" },
       },
-      park: false,
-      pool: null,
-      beach: null,
-      oranges: null,
+      park: false, pool: null, beach: null, oranges: null,
       walk: { x0: 170, y0: 200, x1: 870, y1: 825 },
       seesaw: {
         x: 275, y: 773, r: 110,
         stand: { x: 280, y: 640 },
-        sit: { x: 220, y: 728 },
+        sit: { x: 232, y: 744 },
         originX: 95 / 204,
         originY: 80 / 116,
-        tip: 16,
+        tip: 20,
       },
       blockers: [
-        { id: "care-bed", x: 250, y: 285, key: "pebble_rock" },
-        { id: "care-water", x: 730, y: 305, key: "pebble_pond" },
-        { id: "care-food", x: 750, y: 715, key: "pebble_moss" },
+        { id: "care-bed", x: 280, y: 310, key: "pebble_rock" },
+        { id: "care-water", x: 760, y: 320, key: "pebble_pond" },
+        { id: "care-food", x: 750, y: 730, key: "pebble_moss" },
         { id: "yard-seesaw", x: 275, y: 748, key: "pebble_seesaw" },
+      ],
+      fronts: [{ key: "front_pebble_rock", x: 188, y: 325, base: 352 }],
+      plays: [
+        { id: "seesaw", kind: "seesaw", x: 275, y: 773, r: 110, stand: { x: 280, y: 640 }, msg: "See-saw! 🪵" },
       ],
       start: { x: 512, y: 500 },
     },
@@ -957,7 +958,7 @@ function assetUrl(path) {
     // Feet origin (0.5, 1): put the body, not the feet, on the sleep spot.
     return scene.toWorld(sleep.x, sleep.y + Math.round(h * 0.42));
   }
-  const FRONT_KEYS = ["front_cat_bed", "front_cat_bowls", "front_dog_bowls", "front_dog_house", "front_dog_pool", "front_duck_box", "front_crow_nest", "front_rat_pot", "front_kiwi_cave", "front_fox_log", "front_capy_bed", "front_sheep_bed"];
+  const FRONT_KEYS = ["front_cat_bed", "front_cat_bowls", "front_dog_bowls", "front_dog_house", "front_dog_pool", "front_duck_box", "front_crow_nest", "front_rat_pot", "front_kiwi_cave", "front_fox_log", "front_capy_bed", "front_sheep_bed", "front_pebble_rock"];
   function fieldSpots() {
     const L = fieldLayout();
     return (L && L.spots) || SPOTS;
@@ -2355,74 +2356,60 @@ function assetUrl(path) {
       this.seesaw.angle = 0;
     }
 
+    async rideSeesaw() {
+      const L = fieldLayout();
+      const sw = L && L.seesaw;
+      if (!sw || !this.sheep) return;
+      const stand = sw.stand || { x: sw.x, y: sw.y - 80 };
+      const sit = sw.sit || { x: sw.x - 70, y: sw.y - 50 };
+      this.mode = "play";
+      this._hopping = true;
+      this.showAnim("happy");
+      const fulcrum = this.toWorld(sw.x, sw.y);
+      const sitW = this.toWorld(sit.x, sit.y);
+      this.setFacing(sitW.x - (this.footX != null ? this.footX : this.sheep.x));
+      await this.pTween({ targets: this.sheep, x: sitW.x, y: sitW.y, duration: 320, ease: "Quad.easeOut" });
+      if (!this._hopping) return;
+      this.showAnim("idle");
+      const ox = sitW.x - fulcrum.x, oy = sitW.y - fulcrum.y;
+      const tip = sw.tip != null ? sw.tip : 20;
+      const st = { a: 0 };
+      const apply = () => {
+        const rad = Math.PI / 180 * st.a;
+        const c = Math.cos(rad), s = Math.sin(rad);
+        this.sheep.x = fulcrum.x + ox * c - oy * s;
+        this.sheep.y = fulcrum.y + ox * s + oy * c;
+        this.sheep.angle = st.a;
+        if (this.seesaw) this.seesaw.angle = st.a;
+        this.layoutWear();
+      };
+      await this.pTween({ targets: st, a: -tip, duration: 440, ease: "Sine.easeInOut", yoyo: true, onUpdate: apply });
+      if (!this._hopping) return;
+      await this.pTween({ targets: st, a: tip, duration: 520, ease: "Sine.easeInOut", yoyo: true, onUpdate: apply });
+      if (this.seesaw) this.seesaw.angle = 0;
+      this.sheep.angle = 0;
+      const land = this.toWorld(stand.x, stand.y);
+      await this.pTween({ targets: this.sheep, x: land.x, y: land.y, duration: 300, ease: "Quad.easeOut" });
+      this.place(land.x, land.y);
+      this._hopping = false;
+    }
+
     playSeesaw() {
       const L = fieldLayout();
       const sw = L && L.seesaw;
-      if (!sw) return;
-      if (busy) return;
+      if (!sw || busy) return;
       busy = true;
       this.interruptNight();
       const stand = sw.stand || { x: sw.x, y: sw.y - 80 };
-      const sit = sw.sit || { x: sw.x - 70, y: sw.y - 50 };
       this.walkTo(stand.x, stand.y, () => {
-        this.mode = "hop";
-        this._hopping = true;
-        this.showAnim("happy");
-        const on = this.toWorld(sit.x, sit.y);
-        this.setFacing(on.x - (this.footX != null ? this.footX : this.sheep.x));
-        this.tweens.add({
-          targets: this.sheep, x: on.x, y: on.y, duration: 300, ease: "Quad.easeOut",
-          onUpdate: () => this.layoutWear(),
-          onComplete: () => {
-            if (!this._hopping) return;
-            const spr = this.seesaw;
-            const tip = sw.tip || 16;
-            const dip = 14 * (this.fScale || 1);
-            if (spr) {
-              this.tweens.add({
-                targets: spr, angle: tip, duration: 380, ease: "Quad.easeIn",
-                yoyo: true, hold: 120,
-                onComplete: () => {
-                  if (!spr.active) return;
-                  this.tweens.add({
-                    targets: spr, angle: -tip, duration: 480, ease: "Sine.easeInOut",
-                    yoyo: true,
-                    onComplete: () => { if (spr && spr.active) spr.angle = 0; },
-                  });
-                },
-              });
-            }
-            this.tweens.add({
-              targets: this.sheep, y: on.y + dip, duration: 380, ease: "Quad.easeIn",
-              yoyo: true, hold: 120,
-              onUpdate: () => this.layoutWear(),
-              onComplete: () => {
-                if (!this._hopping) return;
-                this.tweens.add({
-                  targets: this.sheep, y: on.y - dip, duration: 480, ease: "Sine.easeInOut",
-                  yoyo: true,
-                  onUpdate: () => this.layoutWear(),
-                  onComplete: () => {
-                    if (!this._hopping) return;
-                    const land = this.toWorld(stand.x, stand.y);
-                    this.tweens.add({
-                      targets: this.sheep, x: land.x, y: land.y, duration: 280, ease: "Quad.easeIn",
-                      onUpdate: () => this.layoutWear(),
-                      onComplete: () => {
-                        this.sheep.angle = 0;
-                        this.place(land.x, land.y);
-                        this._hopping = false;
-                        if (this.seesaw) this.seesaw.angle = 0;
-                        this.finishPlay("See-saw! 🪵");
-                      },
-                    });
-                  },
-                });
-              },
-            });
-          },
-        });
+        Promise.resolve()
+          .then(() => this.rideSeesaw())
+          .then(() => { this.finishPlay("See-saw! 🪵"); });
       });
+    }
+
+    async play_seesaw(p) {
+      await this.rideSeesaw();
     }
 
     inAutumnStream(fx, fy) {
