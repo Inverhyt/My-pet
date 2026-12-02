@@ -295,20 +295,23 @@ function assetUrl(path) {
     },
     fox_hollow: {
       spots: {
-        trough: { x: 740, y: 780, r: 80, stand: { x: 740, y: 870 }, action: "eat", label: "eat" },
-        basin:  { x: 220, y: 760, r: 80, stand: { x: 220, y: 850 }, action: "drink", label: "drink" },
-        bed:    { x: 740, y: 280, r: 86, stand: { x: 740, y: 370 }, sleep: { x: 740, y: 280 }, action: "nap", label: "nap" },
+        trough: { x: 780, y: 745, r: 55, stand: { x: 832, y: 746 }, via: { x: 830, y: 680 }, face: "left", action: "eat", label: "eat" },
+        basin:  { x: 280, y: 760, r: 130, stand: { x: 412, y: 812 }, via: { x: 430, y: 720 }, face: "left", action: "drink", label: "drink" },
+        bed:    { x: 710, y: 330, r: 90, stand: { x: 680, y: 430 }, sleep: { x: 710, y: 330 }, nap: { x: 705, y: 352, flip: false }, action: "nap", label: "nap" },
       },
-      park: false,
-      pool: null,
-      beach: null,
-      oranges: null,
+      park: false, pool: null, beach: null, oranges: null,
       walk: { x0: 160, y0: 170, x1: 860, y1: 850 },
       blockers: [
-        { id: "care-bed", x: 740, y: 280, key: "home_bed" },
-        { id: "care-water", x: 220, y: 760, key: "home_water" },
-        { id: "care-food", x: 740, y: 780, key: "home_food" },
-        { id: "home-play", x: 260, y: 280, key: "home_play" },
+        { id: "care-bed", x: 750, y: 320, rx: 120, ry: 70 },
+        { id: "fox-mud", x: 300, y: 300, rx: 90, ry: 55 },
+        { id: "fox-stream-up", x: 175, y: 700, rx: 75, ry: 50 },
+        { id: "fox-bridge", x: 280, y: 740, rx: 95, ry: 55 },
+        { id: "fox-stream-down", x: 345, y: 830, rx: 50, ry: 35 },
+        { id: "care-food", x: 780, y: 745, rx: 40, ry: 22 },
+      ],
+      fronts: [{ key: "front_fox_log", x: 622, y: 340, base: 385 }],
+      plays: [
+        { id: "dig", kind: "dig", x: 300, y: 300, r: 85, stand: { x: 320, y: 385 }, dirt: { x: 250, y: 308 }, msg: "Dig dig! 🦊" },
       ],
       start: { x: 512, y: 520 },
     },
@@ -943,7 +946,7 @@ function assetUrl(path) {
     // Feet origin (0.5, 1): put the body, not the feet, on the sleep spot.
     return scene.toWorld(sleep.x, sleep.y + Math.round(h * 0.42));
   }
-  const FRONT_KEYS = ["front_cat_bed", "front_cat_bowls", "front_dog_bowls", "front_dog_house", "front_dog_pool", "front_duck_box", "front_crow_nest", "front_rat_pot", "front_kiwi_cave"];
+  const FRONT_KEYS = ["front_cat_bed", "front_cat_bowls", "front_dog_bowls", "front_dog_house", "front_dog_pool", "front_duck_box", "front_crow_nest", "front_rat_pot", "front_kiwi_cave", "front_fox_log"];
   function fieldSpots() {
     const L = fieldLayout();
     return (L && L.spots) || SPOTS;
@@ -3656,6 +3659,20 @@ function assetUrl(path) {
         this.showBubble("nothing… this time");
         await this.pWait(500);
       }
+    }
+    async play_dig(p) {
+      this.faceToward(p.x);
+      this.showAnim("eat");
+      this.showBubble("dig dig!");
+      const dirt = p.dirt || { x: p.x, y: p.y };
+      for (let i = 0; i < 4; i++) {
+        this.fxDots(dirt.x, dirt.y, 5, 0xa67c52, 16);
+        await this.bob(2, 3, 130);
+      }
+      this.showAnim("happy");
+      this.showBubble("a burrow!");
+      this.fxPuff("heart", p.stand.x, p.stand.y - 70, 0, -30, 1000);
+      await this.pWait(800);
     }
     async play_shiny(p) {
       const c = p.coin;
