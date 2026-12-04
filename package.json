@@ -1,0 +1,15 @@
+{
+  "name": "my-pet",
+  "version": "44.0.0",
+  "private": true,
+  "scripts": {
+    "build:discord": "esbuild @discord/embedded-app-sdk --bundle --format=esm --platform=browser --minify --outfile=vendor/discord-activity.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@discord/embedded-app-sdk": "^2.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0"
+  }
+}

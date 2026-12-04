@@ -1,45 +1,24 @@
-# My Pet — phone test
+# My Pet
 
-A cozy little pasture you can open on your phone. This is a **test build**. Your pet, hearts, looks, and the little coin badge are saved in this browser only. The coin is not a real Arbiter coin.
+A cozy pet game with three places to visit. In **Home**, adopt a pet, earn friendship hearts through care and play, practice habitat tricks, and keep a journal. Visit **Adventure House** to plan trips with Juniper the badger. In the **Park**, bring one pet to meet other players, hop on the stump, sniff flowers, and splash in the stream.
 
-## Play on your phone
+## Play the browser preview
 
-Open: **https://inverhyt.github.io/My-pet/**
+Serve the repository root with `python -m http.server 3000` and open `http://localhost:3000`. No build is needed for the standalone preview. Its roster and trip timers are saved on this browser. Existing browser saves from the same origin retain their pets, hearts, and journal. Adventure rewards in this mode are preview coins. Another tab on the same origin can join the preview park with a different `?preview_player=name`.
 
-1. Adopt a Valais sheep or a capybara and give it a name.
-2. Tap the trough, water, hay nest, flowers, or the sheep.
-3. Tap the hay bale, slide, or tunnel — or use **Play**.
-4. **Bath** is three little games: scrub with soap, **rinse** the bubbles, then **dry** the wool. You cannot fail.
-5. **Brush** is a little game too: swipe the comb over burrs and dusty wool. A ☁️ Fluffy meter fills up. You cannot fail.
-6. Butterflies sometimes drift by. Tap one, or wait, and the sheep will trot over. The butterfly lands on his nose, then flutters off.
-7. Tap **🧪 Test** (top right) to add **10 hearts**. The flower crown unlocks at 8, the bell collar at 12, the bow at 16, the little hat at 28, and the witch hat at 40. The bell can be worn with a hat. Each look has cozy color swatches.
-8. When you adopt, you can pick colors (wool or fur, face or nose, and eyes) and a field.
-9. The sky around the pasture follows the time of day. One full day takes 8 real hours, so a new day starts three times a day. At night Biscuit naps in his hay bed on his own. Tap him or care for him and he wakes, then he goes back to sleep after a while. Needs never drop.
-10. Open Looks and tap 🌿 Field to pick a grass theme. All five are free. Tap 🛋️ Items to swap the water, food, and bed (trough, basin, or hot tub; hay or veggie bowl; hay bed or straw mat). All free, saved per pet.
-11. Weather comes and goes on its own: clear, rain, snow, and sometimes a rainbow after rain.
-12. The adopt screen is a cute paper certificate. It shows today's date as the pet's birthday, and you can pick colors and a field. A stamp and confetti play when you tap Adopt.
-13. On the pet's birthday each month you get a little party (bunting, and a party hat if no other hat is on), plus a one-time 🎂 popup with bonus hearts. The yearly birthday is the big one.
-14. You can have more than one pet. Your old save becomes pet #1. Big ⬅️➡️ arrows, a swipe, and a dot row switch between their fields. The last slot is ➕ Adopt.
-15. The first pet is free. More slots unlock with friendship hearts added up across all pets: slot 2 at 30, slot 3 at 75, then +60 each. Locked slots show a heart bar.
-16. The Valais sheep and ten more friends are ready: fox, capybara, rock, dragon, kiwi bird, cat, dog, duck, crow, and rat. Each comes with a fitting field and a few cozy props. Pick colors on the adopt paper — the dragon can dye its mint body and lavender wings separately.
-17. Each pet has a 📖 Journal: birthday, days together, auto milestones, and a photo album of the last 12 shots from 📷 Photo.
+## Adventure rules
 
+- Juniper asks four questions. The route, supplies, detour, and way home affect the duration odds, the satchel, and which rare scenes can appear.
+- Each trip uses 1–8 real hours. The roll is capped by the player’s remaining daily allowance. Multiple pets can be away at once, with one pet per trip. The full trip duration is charged at departure. The 8-hour allowance refills at noon Pacific, and trips in progress can finish after it refills.
+- A pet returns with 10–100 coins. Hauls of 80 or more are rare. Opening a satchel in Discord credits the Arbiter card wallet in the server where the pet departed. Rare trail stories can become journal milestones.
+- Friendship hearts still come from spending time with your pet. They unlock accessories and adoption slots. Pets stay healthy and happy between visits.
 
-Add it to your Home Screen from Safari or Chrome if you like.
+## Build for Discord
 
-This is not the Discord Activity yet. The real game still lives with Muse. This folder is only the static web game — no server, no secrets, no tokens.
+Run `npm ci` and `npm run build:discord` to bundle the Embedded App SDK into `vendor/discord-activity.mjs`. The standalone browser preview stays usable without that bundle.
 
+Serve this checkout through the My Pet Activity cog in the Arbiter bot. Its deployment instructions cover the Discord application’s Activity URL mapping and the backend settings. In Discord, `/mypet` opens the animated game, account progress lives on the bot, the park shows players from the same server, and satchels use the bot’s existing card wallet.
 
-## Add a new pet
+## Checks
 
-Each new friend should be a data and art drop-in. Do not rewrite the care loop.
-
-1. Draw the poses in Biscuit's style: flat top-down pixel art, large pixels, cute, small on the field, same outline weight and shading. Files: `{prefix}_idle.png`, `walk1`–`walk4`, `eat`, `drink`, `happy`, `sleep` (same canvas sizes as the sheep: 133×121, happy 133×139, sleep 132×130). Origin is the feet, mid-bottom.
-2. Measure HEAD, NECK, and NOSE anchors for every pose (offsets from the feet). Hats, the collar, the party hat, and butterflies use these.
-3. Add a species block in `js/species.js`: id, name, emoji, prefix, color slots and palettes, default colors, default items, default field, optional `homeDecor`, anchors, and any idle moods.
-4. If it needs new colors, add palettes in `js/color.js` and a `recolor*` path in `recolorPetImage`. Keep `pet.wool` / `pet.face` / `pet.eyes` as the three saved slots.
-5. If it needs new care items or home props, add them to `ITEMS` or a decor list in `js/species.js` and drop the PNGs in `assets/`. Wire the files into `ITEM_FILES` in `game.js` if they are new.
-6. Move it out of `COMING_SOON` (it will show as a real card on the adopt paper). It still needs an unlocked slot, unless it is the first pet.
-7. Copy new assets and `js/` (not `js/api.js` or `vendor/`) into both `static-pages/` and the Arbiter `web/` tree. Bump `?v=` in both `index.html` files.
-8. Check on a phone viewport: adopt colors, field + items, hats and collar, bath / brush / play, butterflies, night, weather, birthday, journal, and the pet arrows.
-
+Run `npm test` for the shared adventure catalog and roll rules. To preview weather and lighting locally, use `?t=day&w=clear` or choose a different phase or weather.

@@ -115,13 +115,8 @@
     else pet.name = rawName;
     pet.friendship = typeof pet.friendship === "number" ? pet.friendship : 0;
     pet.unlocked = Array.isArray(pet.unlocked) ? pet.unlocked.slice() : [];
-    if (!isSheep) {
-      pet.costume = null;
-      pet.collar = null;
-    } else {
-      if (pet.costume === undefined) pet.costume = null;
-      if (pet.collar === undefined) pet.collar = null;
-    }
+    if (pet.costume === undefined) pet.costume = null;
+    if (pet.collar === undefined) pet.collar = null;
     const sp = window.MyPetSpecies && MyPetSpecies.of(pet);
     const def = (sp && sp.defaults) || { wool: "white", face: "black", eyes: "white" };
     pet.wool = pet.wool || def.wool;
@@ -178,7 +173,7 @@
     if (!Array.isArray(state.pets) || !state.pets.length) {
       state.pets = state.pet ? [normalizePet(state.pet)] : [];
     } else {
-      state.pets = state.pets.map((p) => normalizePet(p));
+      state.pets = state.pets.filter((p) => p && typeof p === "object").map((p) => normalizePet(p));
     }
     if (typeof state.activePet !== "number" || state.activePet < 0 || state.activePet >= state.pets.length) {
       state.activePet = 0;

@@ -1,247 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="My Pet">
-  <base href="./">
-  <meta name="theme-color" content="#c5dff2">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#293823">
+  <meta name="description" content="Raise a pet, set off from Juniper’s Adventure House, and visit friends in the Park.">
   <title>My Pet</title>
-    <link rel="preload" href="fonts/baloo2-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/lexend-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/lexend-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="icon" href="assets/trails/sheep_valais.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css?v=44">
 </head>
 <body>
-  <div id="app">
-    <div id="game"></div>
-
-    <div id="hud" class="hidden">
-      <header class="topbar">
-        <div class="who">
-          <div class="name-row">
-            <div class="pet-name" id="petName">My Pet</div>
-            <button type="button" id="journalBtn" class="journal-btn hidden" title="Journal">📖</button>
-          </div>
-          <div class="mood" id="petMood">😊 Happy</div>
-        </div>
-<div class="sky-chip" id="skyChip" title="Day">
-          <img id="skyIcon" alt="" width="24" height="24">
-          <img id="wxIcon" class="hidden" alt="" width="24" height="24">
-        </div>
-        <div class="stats">
-          <span id="hearts" title="Friendship">💗 0</span>
-          <span id="coinMark" title="Today's coin">🪙</span>
-          <button type="button" id="testBtn" class="test-btn hidden" title="Add 10 hearts">🧪 Test</button>
-        </div>
-      </header>
-      <div id="toast"></div>
-      <div id="bubble" class="hidden"></div>
-      <button type="button" id="petPrev" class="pet-arrow left hidden" aria-label="Last pet">⬅️</button>
-      <button type="button" id="petNext" class="pet-arrow right hidden" aria-label="Next pet">➡️</button>
-      <div id="petDots" class="pet-dots hidden"></div>
-      <div id="slotPane" class="slot-pane hidden">
-        <div class="slot-card" id="slotCard"></div>
-      </div>
-      <nav class="toolbar" id="toolbar">
-
-        <button data-act="brush" type="button"><span class="e">🪮</span><span class="w">Brush</span></button>
-        <button data-act="bath" type="button"><span class="e">🛁</span><span class="w">Bath</span></button>
-        <button data-act="play" type="button"><span class="e">🛝</span><span class="w">Play</span></button>
-        <button data-act="treat" type="button"><span class="e">🍪</span><span class="w">Treat</span></button>
-        <button data-act="photo" type="button"><span class="e">📷</span><span class="w">Photo</span></button>
-        <button data-act="looks" type="button"><span class="e">👕</span><span class="w">Looks</span></button>
-        <button data-act="friend" type="button"><span class="e">👋</span><span class="w">Friend</span></button>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a href="#home" class="brand" aria-label="My Pet home">
+        <span class="brand-icon"><img src="assets/trails/sheep_valais.webp" alt=""></span>
+        <span>My Pet</span>
+      </a>
+      <nav class="places" aria-label="Places">
+        <a href="#home" data-place="home" aria-current="page"><span aria-hidden="true">⌂</span> Home</a>
+        <a href="#adventures" data-place="adventures"><span aria-hidden="true">✧</span> Adventure House</a>
+        <a href="#park" data-place="park"><span aria-hidden="true">♧</span> Park</a>
       </nav>
+      <button id="headerHearts" class="heart-total" type="button" aria-label="Adoption and friendship hearts">♥ <span id="totalHearts">0</span></button>
     </div>
+  </header>
 
-    <div id="adopt" class="overlay hidden">
-      <div class="paper" id="adoptPaper">
-        <div class="paper-doodle" aria-hidden="true"></div>
-        <img class="paper-seal" src="assets/seal.png?v=43" alt="">
-        <h1>📜 Adopt</h1>
-        <p class="lead">A new friend.</p>
-        <div class="paper-date">🎂 Birthday <span id="adoptDate">Today</span></div>
+  <main class="layout" id="main">
+    <p id="bootMessage" role="status">Opening My Pet…</p>
 
-        <div class="species-row" id="speciesRow"></div>
-        <div class="soon-label">Coming soon</div>
-        <div id="soonRow" class="soon-row"></div>
+    <section id="page-home" class="page" aria-labelledby="homeTitle" hidden>
+      <div class="page-heading">
+        <div><h1 id="homeTitle">The pasture</h1><p id="homeSubtitle">Choose a little friend to bring home.</p></div>
+        <button type="button" class="button secondary" id="adoptPet">＋ Adopt</button>
+      </div>
 
-        <div id="adoptColors" class="adopt-colors">
-          <div class="swatch-row">
-            <div class="lab" id="woolLab">Wool</div>
-            <div class="swatches" id="woolSwatches"></div>
+      <div class="play-layout">
+        <div class="scene-wrap">
+          <div class="scene home-scene" id="pasture" aria-label="Interactive pet habitat">
+            <img id="homeBackdrop" class="backdrop" src="assets/trails/meadow.webp" alt="">
+            <div class="scene-light" id="homeLight"></div>
+            <span class="weather-chip" id="weather" aria-label="Weather"></span>
+            <div id="homeProps" class="prop-layer"></div>
+            <div id="homeActor" class="actor-layer"></div>
+            <div id="weatherEffects" class="weather-effects" aria-hidden="true"></div>
+            <div id="awayCard" class="away-card" hidden>
+              <img src="assets/trails/satchel.webp" alt="">
+              <strong id="awayTitle"></strong>
+              <span id="homeReturn"></span>
+            </div>
           </div>
-          <div class="swatch-row">
-            <div class="lab" id="faceLab">Face</div>
-            <div class="swatches" id="faceSwatches"></div>
-          </div>
-          <div class="swatch-row">
-            <div class="lab" id="eyesLab">Eyes</div>
-            <div class="swatches" id="eyeSwatches"></div>
+          <div class="scene-caption">
+            <span id="homeHint">Your pet will make this field their home.</span>
           </div>
         </div>
 
-        <div id="adoptFields" class="adopt-fields"></div>
-
-        <label class="name-label" for="nameInput">Name</label>
-        <input id="nameInput" type="text" maxlength="24" placeholder="Biscuit" autocomplete="off" spellcheck="false">
-        <button type="button" class="big" id="adoptBtn">💗 Adopt</button>
-        <div id="stampFx" class="stamp-fx hidden">
-          <img class="stamp-seal" src="assets/seal.png?v=43" alt="">
-        </div>
-        <div id="confetti" class="confetti"></div>
+        <aside class="side-stack">
+          <section id="petPanel" class="panel pet-panel" aria-label="Pet and care"></section>
+          <section id="rosterPanel" class="panel roster-panel" aria-label="Your pets"></section>
+        </aside>
       </div>
-    </div>
+    </section>
 
-    <div id="looks" class="overlay hidden">
-      <div class="card">
-        <div class="looks-tabs" role="tablist">
-          <button type="button" class="tab on" id="tabLooks">👕 Looks</button>
-          <button type="button" class="tab" id="tabField">🌿 Field</button>
-        </div>
-        <div id="looksPane">
-          <h2>Looks</h2>
-          <p class="lead">Care for your pet to unlock these.</p>
-          <div class="looks-grid" id="looksGrid"></div>
-          <div id="looksColors" class="looks-colors"></div>
-        </div>
-        <div id="fieldPane" class="hidden">
-          <h2>🌿 Field</h2>
-          <p class="lead">Pick a field.</p>
-          <div id="fieldGrid" class="field-grid"></div>
-        </div>
-        <div class="looks-foot">
-          <button type="button" class="big ghost" id="looksClose">Close</button>
+    <section id="page-adventures" class="page" aria-labelledby="adventureTitle" hidden>
+      <div class="page-heading">
+        <div><h1 id="adventureTitle">Adventure House</h1><p>Send a pet down the trail with Juniper’s help.</p></div>
+        <div class="allowance" aria-label="Daily adventure allowance">
+          <span id="hoursLabel">Checking the trail clock…</span>
+          <div class="hour-track" id="hourTrack" aria-hidden="true"></div>
+          <small id="resetLabel"></small>
         </div>
       </div>
-    </div>
 
-    <div id="rehomeConfirm" class="overlay hidden">
-      <div class="card">
-        <h2>Are you sure?</h2>
-        <p class="lead" id="rehomeConfirmLead">This pet can go to a new home.</p>
-        <button type="button" class="big" id="rehomeYes">Yes, goodbye</button>
-        <button type="button" class="big ghost" id="rehomeNo">Stay</button>
-      </div>
-    </div>
+      <div class="adventure-layout">
+        <section class="panel keeper-panel" aria-label="Juniper’s counter">
+          <img class="keeper-art" src="assets/trails/adventure-house.webp" alt="Juniper the badger at a counter with a trail map, a lantern, and travel satchels">
+          <div class="counter" id="adventureDesk" aria-live="polite"></div>
+        </section>
 
-    <div id="rehomeBye" class="overlay hidden">
-      <div class="card">
-        <h2 id="rehomeByeTitle">Take care</h2>
-        <p class="lead" id="rehomeByeLead">They have a kind new home now.</p>
-        <button type="button" class="big" id="rehomeByeOk">OK</button>
-      </div>
-    </div>
-
-    <div id="friend" class="overlay hidden">
-      <div class="card">
-        <h2>👋 Friend visits</h2>
-        <p class="lead">Soon you can peek at a friend's pet and leave a 💗.</p>
-        <p class="soon">Coming in a later update.</p>
-        <button type="button" class="big ghost" id="friendClose">Close</button>
-      </div>
-    </div>
-
-    <div id="journal" class="overlay hidden">
-      <div class="card journal-card">
-        <h2>📖 Journal</h2>
-        <div class="j-head">
-          <div class="j-name" id="jName">My Pet</div>
-          <div class="j-meta" id="jMeta"></div>
-        </div>
-        <h3>Milestones</h3>
-        <ul id="jMiles" class="j-miles"></ul>
-        <h3>📷 Photos</h3>
-        <div id="jAlbum" class="j-album"></div>
-        <button type="button" class="big ghost" id="journalClose">Close</button>
-      </div>
-    </div>
-
-    <div id="bday" class="overlay hidden">
-      <div class="card bday-card">
-        <div class="bday-emoji">🎂</div>
-        <h2 id="bdayTitle">Happy birthday!</h2>
-        <p class="lead" id="bdayLead"></p>
-        <p class="bday-bonus" id="bdayBonus"></p>
-        <button type="button" class="big" id="bdayClose">Yay!</button>
-      </div>
-    </div>
-
-
-
-
-    <div id="bath" class="overlay hidden">
-      <div class="card bath-card">
-        <h2>🛁 Bath</h2>
-        <p class="lead" id="bathHint">Scrub the wool 🧼</p>
-        <div class="meter" aria-label="Clean">
-          <div class="meter-track"><div id="bathFill" class="meter-fill"></div></div>
-          <div class="meter-label" id="bathLabel">🧼 Soap</div>
-        </div>
-        <div id="bathSheepWrap" class="bath-wrap">
-          <div class="tub"></div>
-          <div id="bathActor" class="bath-actor">
-            <img id="bathSheep" class="actor-sheep" src="assets/sheep_idle.png?v=43" alt="Sheep">
-            <img id="bathHat" class="wear-hat hidden" alt="">
-            <img id="bathCollar" class="wear-collar hidden" alt="">
+        <aside class="panel ledger" aria-labelledby="trailBoardTitle">
+          <div class="ledger-heading">
+            <div>
+              <h2 id="trailBoardTitle">Trail board</h2>
+              <p id="walletLabel">Checking satchels…</p>
+            </div>
+            <img src="assets/trails/satchel.webp" alt="">
           </div>
-          <canvas id="bathFx"></canvas>
-        </div>
-        <div class="bath-actions">
-          <button type="button" class="big hidden" id="bathRinse">🚿 Rinse</button>
-          <button type="button" class="big hidden" id="bathDry">🌬️ Dry</button>
-        </div>
+          <div id="trailList"></div>
+        </aside>
       </div>
-    </div>
+    </section>
 
+    <section id="page-park" class="page" aria-labelledby="parkTitle" hidden>
+      <div class="page-heading">
+        <div><h1 id="parkTitle">Park</h1><p>Bring a pet to explore and play with friends.</p></div>
+        <span id="parkOnline" class="park-online"></span>
+      </div>
 
-    <div id="brush" class="overlay hidden">
-      <div class="card bath-card">
-        <h2>🪮 Brush</h2>
-        <p class="lead" id="brushHint">Brush the burrs</p>
-        <div class="meter" aria-label="Fluffy">
-          <div class="meter-track"><div id="fluffFill" class="meter-fill fluff-fill"></div></div>
-          <div class="meter-label" id="fluffLabel">☁️ Fluffy 0%</div>
-        </div>
-        <div id="brushWrap" class="bath-wrap brush-wrap">
-          <div id="brushActor" class="bath-actor">
-            <img id="brushSheep" class="actor-sheep" src="assets/sheep_idle.png?v=43" alt="Sheep">
-            <img id="brushHat" class="wear-hat hidden" alt="">
-            <img id="brushCollar" class="wear-collar hidden" alt="">
+      <div class="play-layout">
+        <div class="scene-wrap">
+          <div class="scene park-scene" id="parkScene" aria-label="Interactive park">
+            <img class="backdrop" src="assets/trails/park.webp" alt="">
+            <div id="parkActors" class="actor-layer"></div>
+            <div class="prop-layer park-props">
+              <button type="button" class="scene-prop park-prop" data-park-prop="stump" style="--x:26%;--y:78%" aria-label="Hop on the stump">
+                <img src="assets/trails/stump.webp" alt=""><span>Hop</span>
+              </button>
+              <button type="button" class="scene-prop park-prop" data-park-prop="flowers" style="--x:17%;--y:51%" aria-label="Sniff the flowers">
+                <img src="assets/trails/crown.webp" alt=""><span>Sniff</span>
+              </button>
+              <button type="button" class="scene-prop park-prop water-prop" data-park-prop="stream" style="--x:87%;--y:42%" aria-label="Splash in the stream">
+                <b aria-hidden="true">≈</b><span>Splash</span>
+              </button>
+            </div>
           </div>
-          <div id="brushSpots" class="brush-spots"></div>
-          <canvas id="brushCanvas"></canvas>
+          <div class="scene-caption"><span id="parkHint" role="status">Choose a pet to bring to the park.</span></div>
         </div>
+        <aside class="side-stack">
+          <section id="parkPanel" class="panel pet-panel" aria-label="Park visit"></section>
+          <section id="parkVisitors" class="panel roster-panel" aria-label="Park visitors"></section>
+        </aside>
       </div>
-    </div>
+    </section>
+  </main>
 
-    <div id="boot">
-      <div class="boot-card">
-        <div class="boot-sheep">🐑</div>
-        <div>My Pet</div>
-      </div>
-    </div>
-  </div>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <dialog id="modal" class="dialog" aria-labelledby="dialogTitle">
+    <div id="modalBody"></div>
+  </dialog>
 
-  <script>
-    window.MYPET_ASSET_V = "43";
-    window.ASSET_BASE = (function () {
-      var p = location.pathname || "/";
-      if (p.indexOf(".html") !== -1) p = p.replace(/[^/]+$/, "");
-      if (p.charAt(p.length - 1) !== "/") p += "/";
-      return p;
-    })();
-    window.MYPET_TEST_MODE = true;
-  </script>
-  <script src="vendor/phaser.min.js"></script>
-  <script src="js/api.js?v=43"></script>
-  <script src="js/species.js?v=43"></script>
-  <script src="js/color.js?v=43"></script>
-  <script src="js/world.js?v=43"></script>
-  <script src="js/pets.js?v=43"></script>
-  <script src="js/game.js?v=43"></script>
+  <script src="js/species.js?v=44"></script>
+  <script src="js/world.js?v=44"></script>
+  <script src="js/pets.js?v=44"></script>
+  <script type="module" src="js/game.js?v=44"></script>
 </body>
 </html>

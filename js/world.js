@@ -3,35 +3,29 @@
   const CYCLE_MS = 8 * 60 * 60 * 1000; // 8 real hours = 1 game day; 3 days / 24h
   const WX_SLOT_MS = 90 * 60 * 1000;   // weather holds ~1.5 hours
 
-  // Meadow plus per-species homes. Each pet lives only in their own field.
-  // Autumn Den art stays in the repo; foxes now live in Fox Hollow.
-  // Capy Spa art stays in the repo; capybaras now live in Orange Pond.
-  // The meadow stays for pets that don't have a field yet.
-  // Use the composite field_*.png files so this matches live GitHub Pages
-  // (bare files are not uploaded).
   const FIELDS = [
-    { id: "meadow", name: "Meadow",  emoji: "🌿", file: "field_meadow.png", thumb: "field_meadow_thumb.png" },
-    { id: "capy_spa", name: "Capy Spa", emoji: "🍊", file: "field_capy_spa.png", thumb: "field_capy_spa_thumb.png" },
-    { id: "autumn_den", name: "Autumn Den", emoji: "🍂", file: "field_autumn_den.png", thumb: "field_autumn_den_thumb.png" },
-    { id: "pebble_yard", name: "Pebble Yard", emoji: "🪨", file: "field_pebble_yard.png", thumb: "field_pebble_yard_thumb.png" },
-    { id: "crystal_spring", name: "Crystal Spring", emoji: "💎", file: "field_crystal_spring.png", thumb: "field_crystal_spring_thumb.png" },
-    { id: "plank_fort", name: "Plank Fort", emoji: "🪵", file: "field_plank_fort.png", thumb: "field_plank_fort_thumb.png" },
-    { id: "charm_nest", name: "Charm Nest", emoji: "🪶", file: "field_charm_nest.png", thumb: "field_charm_nest_thumb.png" },
-    { id: "lily_pond", name: "Lily Pond", emoji: "🦆", file: "field_lily_pond.png", thumb: "field_lily_pond_thumb.png" },
-    { id: "fox_hollow", name: "Fox Hollow", emoji: "🦊", file: "field_fox_hollow.png", thumb: "field_fox_hollow_thumb.png" },
-    { id: "root_cave", name: "Root Cave", emoji: "🥝", file: "field_root_cave.png", thumb: "field_root_cave_thumb.png" },
-    { id: "puppy_yard", name: "Puppy Yard", emoji: "🐶", file: "field_puppy_yard.png", thumb: "field_puppy_yard_thumb.png" },
-    { id: "cat_garden", name: "Cat Garden", emoji: "🐱", file: "field_cat_garden.png", thumb: "field_cat_garden_thumb.png" },
-    { id: "orange_pond", name: "Orange Pond", emoji: "🍊", file: "field_orange_pond.png", thumb: "field_orange_pond_thumb.png" },
-    { id: "carrot_yard", name: "Carrot Yard", emoji: "🥕", file: "field_carrot_yard.png", thumb: "field_carrot_yard_thumb.png" },
+    { id: "meadow", name: "Meadow",  emoji: "🌿" },
+    { id: "capy_spa", name: "Capy Spa", emoji: "🍊" },
+    { id: "autumn_den", name: "Autumn Den", emoji: "🍂" },
+    { id: "pebble_yard", name: "Pebble Yard", emoji: "🪨" },
+    { id: "crystal_spring", name: "Crystal Spring", emoji: "💎" },
+    { id: "plank_fort", name: "Plank Fort", emoji: "🪵" },
+    { id: "charm_nest", name: "Charm Nest", emoji: "🪶" },
+    { id: "lily_pond", name: "Lily Pond", emoji: "🦆" },
+    { id: "fox_hollow", name: "Fox Hollow", emoji: "🦊" },
+    { id: "root_cave", name: "Root Cave", emoji: "🥝" },
+    { id: "puppy_yard", name: "Puppy Yard", emoji: "🐶" },
+    { id: "cat_garden", name: "Cat Garden", emoji: "🐱" },
+    { id: "orange_pond", name: "Orange Pond", emoji: "🍊" },
+    { id: "carrot_yard", name: "Carrot Yard", emoji: "🥕" },
   ];
   const FIELD_IDS = FIELDS.map((f) => f.id);
 
   const PHASES = {
-    dawn:   { icon: "sky_dawn.png",   label: "Dawn",   sky: "#f3c4b0", sky2: "#f7d4c4", tint: 0xf4c0a8, alpha: 0.10 },
-    day:    { icon: "sky_sun.png",    label: "Day",    sky: "#c5dff2", sky2: "#d6e9f6", tint: 0xffffff, alpha: 0 },
-    sunset: { icon: "sky_sunset.png", label: "Sunset", sky: "#e89a68", sky2: "#c9a0c8", tint: 0xf0a068, alpha: 0.12 },
-    night:  { icon: "sky_moon.png",   label: "Night",  sky: "#1a2744", sky2: "#121a30", tint: 0x152044, alpha: 0.22 },
+    dawn:   { label: "Dawn",   sky: "#f3c4b0", sky2: "#f7d4c4", tint: 0xf4c0a8, alpha: 0.10 },
+    day:    { label: "Day",    sky: "#c5dff2", sky2: "#d6e9f6", tint: 0xffffff, alpha: 0 },
+    sunset: { label: "Sunset", sky: "#e89a68", sky2: "#c9a0c8", tint: 0xf0a068, alpha: 0.12 },
+    night:  { label: "Night",  sky: "#1a2744", sky2: "#121a30", tint: 0x152044, alpha: 0.22 },
   };
 
   // Keyframes along one 8-hour cycle (t in 0..1). Colors lerp between them.
@@ -48,12 +42,6 @@
     { t: 1.00, phase: "night",  sky: [26, 39, 68],    sky2: [18, 26, 48],    tint: [21, 32, 68],    alpha: 0.22 },
   ];
 
-  const WX_ICON = {
-    clear: null,
-    rain: "wx_rain.png",
-    snow: "wx_snow.png",
-    rainbow: "wx_rainbow.png",
-  };
   const WX_LABEL = { clear: "Clear", rain: "Rain", snow: "Snow", rainbow: "Rainbow" };
 
   let forced = { t: null, w: null, field: null };
@@ -61,7 +49,7 @@
   function hex(rgb) {
     return "#" + rgb.map((n) => ("0" + Math.max(0, Math.min(255, n | 0)).toString(16)).slice(-2)).join("");
   }
-  function phaserColor(rgb) {
+  function rgbNumber(rgb) {
     return ((rgb[0] & 255) << 16) | ((rgb[1] & 255) << 8) | (rgb[2] & 255);
   }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -165,11 +153,9 @@
       sky: hex(sky),
       sky2: hex(sky2),
       skyRgb: sky,
-      tint: phaserColor(tint),
+      tint: rgbNumber(tint),
       tintAlpha: alpha,
-      skyIcon: meta.icon,
       weather,
-      weatherIcon: WX_ICON[weather] || null,
       weatherLabel: WX_LABEL[weather] || "Clear",
       rainbowId: "rb-" + slotIndex(date),
     };

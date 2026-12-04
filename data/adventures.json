@@ -1,0 +1,108 @@
+{
+  "questions": [
+    {
+      "id": "route",
+      "prompt": "Which trail should we take?",
+      "options": [
+        {
+          "id": "river", "label": "Follow the river", "icon": "🌿", "time": 0, "coins": 1,
+          "story": "The river led past willow roots and little pools that flashed in the sun."
+        },
+        {
+          "id": "ridge", "label": "Climb the ridge", "icon": "⛰️", "time": 2, "coins": 3,
+          "story": "From the ridge, the pasture looked small enough to fit in a pocket."
+        },
+        {
+          "id": "meadow", "label": "Cross the meadow", "icon": "🌼", "time": -1, "coins": 0,
+          "story": "The meadow was full of clover and paths barely wider than a paw."
+        }
+      ]
+    },
+    {
+      "id": "pack",
+      "prompt": "What goes in the satchel?",
+      "options": [
+        {
+          "id": "snack", "label": "A little lunch", "icon": "🍊", "time": -1, "coins": 0,
+          "story": "There was just enough lunch to share with a curious traveler."
+        },
+        {
+          "id": "lantern", "label": "A pocket lantern", "icon": "🏮", "time": 1, "coins": 2,
+          "story": "The lantern lit up nooks that were easy to miss in daylight."
+        },
+        {
+          "id": "notebook", "label": "A field notebook", "icon": "📒", "time": 0, "coins": 1,
+          "story": "A little sketch in the notebook marked the nicest spot for next time."
+        }
+      ]
+    },
+    {
+      "id": "detour",
+      "prompt": "Something moves beside the trail. What now?",
+      "options": [
+        {
+          "id": "butterfly", "label": "Follow the butterfly", "icon": "🦋", "time": 1, "coins": 1,
+          "story": "A butterfly waited at each bend as though it knew the way."
+        },
+        {
+          "id": "stones", "label": "Look under the stepping stones", "icon": "🪨", "time": 2, "coins": 3,
+          "story": "The stepping stones were warm on top and full of tiny surprises underneath."
+        },
+        {
+          "id": "stay", "label": "Keep to the marked path", "icon": "🐾", "time": -1, "coins": 0,
+          "story": "The marked path had plenty to see at an easy pace."
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "prompt": "One last stop before home?",
+      "options": [
+        {
+          "id": "tea", "label": "Share tea at the old stump", "icon": "🍵", "time": 1, "coins": 1,
+          "story": "A tiny cup of tea took the chill out of the walk home."
+        },
+        {
+          "id": "lookout", "label": "Check the lookout", "icon": "🔭", "time": 2, "coins": 2,
+          "story": "At the lookout, the first lights in the pasture were coming on."
+        },
+        {
+          "id": "home", "label": "Take the shortcut home", "icon": "🏡", "time": -1, "coins": 0,
+          "story": "The shortcut ended just where the home fence began."
+        }
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "orange-ferry", "title": "The Orange Ferry", "species": "capybara",
+      "requires": ["river", "snack"],
+      "story": "A string of floating oranges led to a hidden sandbar. A frog in a leaf boat traded the very last orange for a peek inside a forgotten coin tin."
+    },
+    {
+      "id": "pebble-council", "title": "The Pebble Council", "species": "rock",
+      "requires": ["stones"],
+      "story": "A circle of mossy stones had one perfect Pebble-shaped gap. The minutes record a unanimous vote for a new chair and an unexpectedly long tea break."
+    },
+    {
+      "id": "first-crown", "title": "Biscuit’s First Crown", "species": "sheep_valais",
+      "requires": ["meadow", "butterfly"],
+      "story": "A butterfly landed beside a little flower crown hidden in the clover. The petals looked just like the ones woven at the pasture when it first opened."
+    },
+    {
+      "id": "glowworm-library", "title": "The Glowworm Library",
+      "requires": ["lantern", "lookout"],
+      "story": "Under the lookout, a glowworm had sorted a collection of leaves by shade. It lent out one golden leaf and asked for it back by next autumn."
+    },
+    {
+      "id": "post-for-the-moon", "title": "Post for the Moon",
+      "requires": ["notebook", "tea"],
+      "story": "A mailbox no bigger than a thimble stood beside the stump. Inside was a thank-you note for whoever had been leaving a light on for the moon."
+    },
+    {
+      "id": "lost-bell", "title": "The Little Bell",
+      "requires": [],
+      "story": "A bell rang once under a fern. Beside it lay a tiny note, folded in four, that read ‘Ring when you get home.’"
+    }
+  ]
+}
