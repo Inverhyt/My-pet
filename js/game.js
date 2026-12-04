@@ -704,11 +704,34 @@ function assetUrl(path) {
     if (!im.src) im.src = assetUrl("assets/" + file);
     return im;
   }
+  // Use the donor's single portrait for standing and walking. Pebble's
+  // action frames carry the contact points for care, swimming and play.
+  function portraitFrame(frame, pose, species) {
+    if (pose !== "idle" && !/^walk[1-4]$/.test(pose)) return frame;
+    const portrait = COLOR_IMG["trails/" + species + ".webp"];
+    if (!portrait || !portrait.naturalWidth) return frame;
+    const canvas = document.createElement("canvas");
+    canvas.width = frame.width;
+    canvas.height = frame.height;
+    const scale = Math.min(canvas.width / portrait.naturalWidth, canvas.height / portrait.naturalHeight);
+    const w = portrait.naturalWidth * scale;
+    const h = portrait.naturalHeight * scale;
+    const ctx = canvas.getContext("2d");
+    // The donor faces right. Pebble mirrors each pose according to species.
+    const right = POSE_FACE_RIGHT[species];
+    if (!(right && right[facingPoseKey(pose)])) {
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+    }
+    ctx.drawImage(portrait, (canvas.width - w) / 2, canvas.height - h, w, h);
+    return canvas;
+  }
   function sheepCanvas(pose, pet) {
     const file = posePrefix(pet) + "_" + pose + ".png";
     const im = COLOR_IMG[file];
     if (!im || !im.naturalWidth || !window.MyPetColor) return null;
-    return recolorPet(im, petColors(pet), pet);
+    const species = MyPetSpecies.of(pet || (state && state.pet)).id;
+    return recolorPet(portraitFrame(im, pose, species), petColors(pet), pet);
   }
   function sheepDataUrl(pose, pet) {
     const c = sheepCanvas(pose, pet);
@@ -723,7 +746,8 @@ function assetUrl(path) {
     return MyPetColor.recolorCostumeImage(im, kind, costumeColorOf(id)).toDataURL("image/png");
   }
   function preloadColorImages(done) {
-    const speciesFiles = [];
+    const speciesFiles = Object.keys(MyPetSpecies.SPECIES).filter(id => MyPetSpecies.SPECIES[id].ready)
+      .map(id => "trails/" + id + ".webp");
     posePrefixes().forEach((pre) => {
       SHEEP_KEYS.forEach((k) => speciesFiles.push(pre + "_" + k + ".png"));
     });
@@ -791,7 +815,7 @@ function assetUrl(path) {
       if (prefix === "capy") ["swim1", "swim2", "swim3", "swim4"].forEach((k) => paintKeys.push(k));
       paintKeys.forEach((k) => {
         const base = sc._baseImgs[k];
-        if (base) paint(k, recolorPet(base, petColors()));
+        if (base) paint(k, recolorPet(portraitFrame(base, k, spId), petColors()));
       });
       const map = { crown: "costume_crown", bow: "costume_bow", hat: "costume_hat", witch: "costume_witch", collar: "costume_collar" };
       Object.keys(map).forEach((id) => {
@@ -4899,7 +4923,7 @@ function assetUrl(path) {
         : ((window.MyPetSpecies && MyPetSpecies.of(s.id).defaults) || { wool: "white", face: "black", eyes: "white" });
       const im = COLOR_IMG[file];
       if (im && im.naturalWidth && window.MyPetColor && MyPetColor.recolorPetImage) {
-        img.src = MyPetColor.recolorPetImage(im, colors, s.id).toDataURL("image/png");
+        img.src = MyPetColor.recolorPetImage(portraitFrame(im, "idle", s.id), colors, s.id).toDataURL("image/png");
       } else {
         img.src = assetUrl("assets/" + file);
         if (!im) loadColorImg(file, renderSpeciesCards);
