@@ -633,6 +633,7 @@ function assetUrl(path) {
   function liveKey(key) { return key ? "_c_" + key : key; }
 
   // Endpoint pairs from the donor gait frames: height offset, angle, X and Y scale.
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const waddle = [0, -.06, -6, 5, 1, 1, 1, 1];
   const TRAIL_GAITS = {
     steps: [0, -.08, -2, 3, 1.035, .985, .97, 1.02],
@@ -1586,7 +1587,7 @@ function assetUrl(path) {
         this.sheep.y = this.footY + Math.sin(this.time.now / 280) * 1.6 * s;
         return;
       }
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduced = reducedMotion.matches;
       const phase = reduced ? 0 : (1 - Math.cos(this.time.now * Math.PI / 165)) / 2;
       const gait = TRAIL_GAITS[sp && sp.id] || TRAIL_GAITS.steps;
       const between = (a, b) => a + (b - a) * phase;
@@ -4156,7 +4157,7 @@ function assetUrl(path) {
       }
       if (this.mode === "idle" && !this.target && !busy && this.sheep &&
           this.sheep.texture.key === liveKey("idle") &&
-          !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          !reducedMotion.matches) {
         const breath = (1 - Math.cos(this.time.now * Math.PI / 1450)) / 2;
         this.sheep.setScale(this.fScale * (1 + .022 * breath), this.fScale * (1 - .019 * breath));
         this.layoutWear();

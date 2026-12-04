@@ -88,7 +88,7 @@ export function createPark({ service, state, away, notify }) {
         pets.append(pick);
       }
       main.append(state.pets.length ? pets : element("p", "", "Adopt a pet at Home to visit the park."));
-      if (!state.pets.length) main.append(button("Go home", () => { location.hash = "home"; }, "button secondary"));
+      if (!state.pets.length) main.append(button("Go home", () => { location.assign("./"); }, "button secondary"));
       byId("parkHint").textContent = "Choose a pet to bring to the park.";
     } else {
       main.replaceChildren(element("h2", "", visitor.name + " is visiting"),
