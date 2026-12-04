@@ -632,6 +632,14 @@ function assetUrl(path) {
   }
   function liveKey(key) { return key ? "_c_" + key : key; }
 
+  // Endpoint pairs from the donor gait frames: height offset, angle, X and Y scale.
+  const waddle = [0, -.06, -6, 5, 1, 1, 1, 1];
+  const TRAIL_GAITS = {
+    steps: [0, -.08, -2, 3, 1.035, .985, .97, 1.02],
+    capybara: waddle, duck: waddle, kiwi: waddle,
+    dragon: [-.06, -.17, 0, 0, 1, .97, .98, 1.035],
+    rock: [0, 0, -12, 10, 1.07, .96, .91, 1.04],
+  };
   const SHEEP_KEYS = ["idle", "walk1", "walk2", "walk3", "walk4", "eat", "drink", "happy", "sleep"];
   const ITEM_FILES = [
     "item_water_trough.png", "item_basin.png", "item_hottub.png",
@@ -1562,6 +1570,7 @@ function assetUrl(path) {
 
     resetWalkPose() {
       if (!this.sheep) return;
+      this.sheep.angle = 0;
       if (this.footX != null) this.sheep.x = this.footX;
       if (this.footY != null) this.sheep.y = this.footY;
       if (this.fScale) this.sheep.setScale(this.fScale, this.fScale);
@@ -1571,23 +1580,21 @@ function assetUrl(path) {
       if (!this.sheep || !this.target || this.footX == null) return;
       const s = this.fScale;
       const sp = currentSpecies();
-      if (sp && sp.walk === "wobble") {
-        this.sheep.setScale(s, s);
-        this.sheep.x = this.footX;
-        this.sheep.y = this.footY;
-        return;
-      }
       if (this.inPoolFeet && this.inPoolFeet()) {
-        this.sheep.setScale(s, s);
+        this.sheep.setScale(s);
         this.sheep.x = this.footX;
         this.sheep.y = this.footY + Math.sin(this.time.now / 280) * 1.6 * s;
         return;
       }
-      const wave = Math.abs(Math.sin(this.time.now / 140));
-      const hop = (sp && sp.hop) ? wave * 8 * s : wave * 2.2 * s;
-      this.sheep.setScale(s * (1 + wave * 0.04), s * (1 - wave * 0.05));
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const phase = reduced ? 0 : (1 - Math.cos(this.time.now * Math.PI / 165)) / 2;
+      const gait = TRAIL_GAITS[sp && sp.id] || TRAIL_GAITS.steps;
+      const between = (a, b) => a + (b - a) * phase;
       this.sheep.x = this.footX;
-      this.sheep.y = this.footY - hop;
+      this.sheep.y = this.footY + (reduced ? 0 : between(gait[0], gait[1]) * this.sheep.height * s);
+      this.sheep.angle = reduced ? 0 : between(gait[2], gait[3]);
+      this.sheep.setScale(s * (reduced ? 1 : between(gait[4], gait[5])),
+        s * (reduced ? 1 : between(gait[6], gait[7])));
     }
 
     poseName() {
@@ -4147,15 +4154,12 @@ function assetUrl(path) {
           this.idleMood();
         }
       }
-      const sp = currentSpecies();
-      if (sp && sp.walk === "wobble" && this.sheep) {
-        if (this.mode === "sleep") {
-          this.sheep.angle = 0;
-        } else if (this.mode === "walk" || this.target) {
-          this.sheep.angle = Math.sin(this.time.now / 110) * 10;
-        } else if (this.mode === "idle" && !busy) {
-          this.sheep.angle = Math.sin(this.time.now / 700) * 2.5;
-        }
+      if (this.mode === "idle" && !this.target && !busy && this.sheep &&
+          this.sheep.texture.key === liveKey("idle") &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const breath = (1 - Math.cos(this.time.now * Math.PI / 1450)) / 2;
+        this.sheep.setScale(this.fScale * (1 + .022 * breath), this.fScale * (1 - .019 * breath));
+        this.layoutWear();
       }
       this.syncLocomotion && this.syncLocomotion();
       this.tickOranges && this.tickOranges();
