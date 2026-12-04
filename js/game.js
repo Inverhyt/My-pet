@@ -810,6 +810,7 @@ function assetUrl(path) {
         sc.textures.addCanvas(live, canvas);
       } else {
         const tex = sc.textures.get(live);
+        tex.setSize(canvas.width, canvas.height);
         const src = tex.getSourceImage && tex.getSourceImage();
         if (src && src.getContext) {
           const ctx = src.getContext("2d", { willReadFrequently: true });

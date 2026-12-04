@@ -12,7 +12,6 @@ const tints = {
   lilac: { name: "Lilac", color: "#aa99be", filter: "sepia(.18) hue-rotate(216deg) saturate(.57) brightness(1.13)" },
   dusk: { name: "Dusk", color: "#70677d", filter: "hue-rotate(208deg) saturate(.60) brightness(.84)" },
 };
-export const petTints = Object.entries(tints);
 
 export function paintPet(img, pet) {
   img.src = art(MyPetSpecies.of(pet).id);
