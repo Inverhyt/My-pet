@@ -432,7 +432,7 @@
       name: "Valais sheep",
       short: "Valais",
       defaultName: "Biscuit",
-      emoji: "🐑",
+      emoji: "",
       ready: true,
       prefix: "sheep",
       colorSlots: [
@@ -455,7 +455,7 @@
       name: "Fox",
       short: "Fox",
       defaultName: "Ember",
-      emoji: "🦊",
+      emoji: "",
       ready: true,
       prefix: "fox",
       colorSlots: [
@@ -477,7 +477,7 @@
       name: "Capybara",
       short: "Capy",
       defaultName: "Yuzu",
-      emoji: "🦫",
+      emoji: "",
       ready: true,
       prefix: "capy",
       colorSlots: [
@@ -499,7 +499,7 @@
       name: "Rock",
       short: "Rock",
       defaultName: "Pebble",
-      emoji: "🪨",
+      emoji: "",
       ready: true,
       prefix: "rock",
       colorSlots: [
@@ -522,7 +522,7 @@
       name: "Dragon",
       short: "Dragon",
       defaultName: "Minty",
-      emoji: "🐉",
+      emoji: "",
       ready: true,
       prefix: "dragon",
       colorSlots: [
@@ -545,7 +545,7 @@
       name: "Kiwi bird",
       short: "Kiwi",
       defaultName: "Kiki",
-      emoji: "🥝",
+      emoji: "",
       ready: true,
       prefix: "kiwi",
       colorSlots: [
@@ -568,7 +568,7 @@
       name: "Cat",
       short: "Cat",
       defaultName: "Marmalade",
-      emoji: "🐱",
+      emoji: "",
       ready: true,
       prefix: "cat",
       colorSlots: [
@@ -590,7 +590,7 @@
       name: "Dog",
       short: "Pup",
       defaultName: "Waffles",
-      emoji: "🐶",
+      emoji: "",
       ready: true,
       prefix: "dog",
       colorSlots: [
@@ -612,7 +612,7 @@
       name: "Duck",
       short: "Duck",
       defaultName: "Puddles",
-      emoji: "🦆",
+      emoji: "",
       ready: true,
       prefix: "duck",
       colorSlots: [
@@ -635,7 +635,7 @@
       name: "Crow",
       short: "Crow",
       defaultName: "Inky",
-      emoji: "🐦‍⬛",
+      emoji: "",
       ready: true,
       prefix: "crow",
       colorSlots: [
@@ -658,7 +658,7 @@
       name: "Rat",
       short: "Rat",
       defaultName: "Nibbles",
-      emoji: "🐭",
+      emoji: "",
       ready: true,
       prefix: "rat",
       colorSlots: [
@@ -682,17 +682,17 @@
 
   const ITEMS = {
     water: [
-      { id: "trough", name: "Trough", emoji: "🚰", file: "item_water_trough.png", origin: [0.50, 0.55] },
-      { id: "basin", name: "Basin", emoji: "🥣", file: "item_basin.png", origin: [74 / 110, 47 / 97] },
-      { id: "hottub", name: "Hot tub", emoji: "♨️", file: "item_hottub.png", origin: [0.50, 0.52] },
+      { id: "trough", name: "Trough", emoji: "", file: "item_water_trough.png", origin: [0.50, 0.55] },
+      { id: "basin", name: "Basin", emoji: "", file: "item_basin.png", origin: [74 / 110, 47 / 97] },
+      { id: "hottub", name: "Hot tub", emoji: "", file: "item_hottub.png", origin: [0.50, 0.52] },
     ],
     food: [
-      { id: "hay_trough", name: "Hay", emoji: "🌾", file: "item_hay_trough.png", origin: [69 / 141, 53 / 104] },
-      { id: "veggie_bowl", name: "Veggies", emoji: "🥕", file: "item_veggie_bowl.png", origin: [0.50, 0.62] },
+      { id: "hay_trough", name: "Hay", emoji: "", file: "item_hay_trough.png", origin: [69 / 141, 53 / 104] },
+      { id: "veggie_bowl", name: "Veggies", emoji: "", file: "item_veggie_bowl.png", origin: [0.50, 0.62] },
     ],
     bed: [
-      { id: "hay_bed", name: "Hay bed", emoji: "🛏️", file: "item_hay_bed.png", origin: [70 / 144, 82 / 121] },
-      { id: "straw_mat", name: "Straw mat", emoji: "🧺", file: "item_straw_mat.png", origin: [0.50, 0.42] },
+      { id: "hay_bed", name: "Hay bed", emoji: "", file: "item_hay_bed.png", origin: [70 / 144, 82 / 121] },
+      { id: "straw_mat", name: "Straw mat", emoji: "", file: "item_straw_mat.png", origin: [0.50, 0.42] },
     ],
   };
   const ITEM_SLOT_SPOT = { water: "basin", food: "trough", bed: "bed" };

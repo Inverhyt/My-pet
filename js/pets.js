@@ -6,26 +6,26 @@
   const MAX_SLOTS = 14;
   const PHOTO_CAP = 12;
   const SPECIES = (window.MyPetSpecies && MyPetSpecies.SPECIES) || {
-    sheep_valais: { id: "sheep_valais", name: "Valais sheep", short: "Valais", emoji: "🐑", ready: true },
-    capybara: { id: "capybara", name: "Capybara", short: "Capy", emoji: "🦫", ready: true },
-    fox: { id: "fox", name: "Fox", short: "Fox", emoji: "🦊", ready: true },
-    rock: { id: "rock", name: "Rock", short: "Rock", emoji: "🪨", ready: true },
-    dragon: { id: "dragon", name: "Dragon", short: "Dragon", emoji: "🐉", ready: true },
-    kiwi: { id: "kiwi", name: "Kiwi bird", short: "Kiwi", emoji: "🥝", ready: true },
-    cat: { id: "cat", name: "Cat", short: "Cat", emoji: "🐱", ready: true },
-    dog: { id: "dog", name: "Dog", short: "Pup", emoji: "🐶", ready: true },
-    duck: { id: "duck", name: "Duck", short: "Duck", emoji: "🦆", ready: true },
-    crow: { id: "crow", name: "Crow", short: "Crow", emoji: "🐦‍⬛", ready: true },
-    rat: { id: "rat", name: "Rat", short: "Rat", emoji: "🐭", ready: true },
+    sheep_valais: { id: "sheep_valais", name: "Valais sheep", short: "Valais", emoji: "", ready: true },
+    capybara: { id: "capybara", name: "Capybara", short: "Capy", emoji: "", ready: true },
+    fox: { id: "fox", name: "Fox", short: "Fox", emoji: "", ready: true },
+    rock: { id: "rock", name: "Rock", short: "Rock", emoji: "", ready: true },
+    dragon: { id: "dragon", name: "Dragon", short: "Dragon", emoji: "", ready: true },
+    kiwi: { id: "kiwi", name: "Kiwi bird", short: "Kiwi", emoji: "", ready: true },
+    cat: { id: "cat", name: "Cat", short: "Cat", emoji: "", ready: true },
+    dog: { id: "dog", name: "Dog", short: "Pup", emoji: "", ready: true },
+    duck: { id: "duck", name: "Duck", short: "Duck", emoji: "", ready: true },
+    crow: { id: "crow", name: "Crow", short: "Crow", emoji: "", ready: true },
+    rat: { id: "rat", name: "Rat", short: "Rat", emoji: "", ready: true },
   };
   const COMING_SOON = (window.MyPetSpecies && MyPetSpecies.COMING_SOON) || [];
   const HEART_MARKS = [8, 12, 16, 20, 28, 30, 40, 50, 75, 100, 135, 150, 195, 200];
   const LOOK_MILESTONES = {
-    crown: { label: "Crown look", emoji: "👑" },
-    hat: { label: "Little hat", emoji: "🎩" },
-    bow: { label: "Bow look", emoji: "🎀" },
-    collar: { label: "Bell collar", emoji: "🔔" },
-    witch: { label: "Witch hat", emoji: "🧙" },
+    crown: { label: "Crown look", emoji: "" },
+    hat: { label: "Little hat", emoji: "" },
+    bow: { label: "Bow look", emoji: "" },
+    collar: { label: "Bell collar", emoji: "" },
+    witch: { label: "Witch hat", emoji: "" },
   };
 
   function pacificYmd(d) {
@@ -167,7 +167,7 @@
     pet.journal.milestones.push({
       id: id,
       label: label,
-      emoji: emoji || "💗",
+      emoji: emoji || "",
       date: date || pacificYmd(new Date()),
     });
     return true;
@@ -187,7 +187,7 @@
     state.version = 10;
     state.pets.forEach((p) => {
       if (p && !hasMilestone(p, "adopted")) {
-        logMilestone(p, "adopted", "Came home", "💗", p.birthday);
+        logMilestone(p, "adopted", "Came home", "", p.birthday);
       }
     });
     return state;
@@ -248,7 +248,7 @@
     const added = [];
     const f = pet.friendship || 0;
     HEART_MARKS.forEach((n) => {
-      if (f >= n && logMilestone(pet, "hearts_" + n, n + " hearts", "💗")) added.push(n);
+      if (f >= n && logMilestone(pet, "hearts_" + n, n + " hearts", "")) added.push(n);
     });
     return added;
   }
@@ -292,7 +292,7 @@
       birthday: opts.birthday || today,
       journal: emptyJournal(),
     });
-    logMilestone(pet, "adopted", "Came home", "💗", pet.birthday);
+    logMilestone(pet, "adopted", "Came home", "", pet.birthday);
     return pet;
   }
 

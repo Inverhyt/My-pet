@@ -10,20 +10,20 @@
   // Use the composite field_*.png files so this matches live GitHub Pages
   // (bare files are not uploaded).
   const FIELDS = [
-    { id: "meadow", name: "Meadow",  emoji: "🌿", file: "field_meadow.png", thumb: "field_meadow_thumb.png" },
-    { id: "capy_spa", name: "Capy Spa", emoji: "🍊", file: "field_capy_spa.png", thumb: "field_capy_spa_thumb.png" },
-    { id: "autumn_den", name: "Autumn Den", emoji: "🍂", file: "field_autumn_den.png", thumb: "field_autumn_den_thumb.png" },
-    { id: "pebble_yard", name: "Pebble Yard", emoji: "🪨", file: "field_pebble_yard.png", thumb: "field_pebble_yard_thumb.png" },
-    { id: "crystal_spring", name: "Crystal Spring", emoji: "💎", file: "field_crystal_spring.png", thumb: "field_crystal_spring_thumb.png" },
-    { id: "plank_fort", name: "Plank Fort", emoji: "🪵", file: "field_plank_fort.png", thumb: "field_plank_fort_thumb.png" },
-    { id: "charm_nest", name: "Charm Nest", emoji: "🪶", file: "field_charm_nest.png", thumb: "field_charm_nest_thumb.png" },
-    { id: "lily_pond", name: "Lily Pond", emoji: "🦆", file: "field_lily_pond.png", thumb: "field_lily_pond_thumb.png" },
-    { id: "fox_hollow", name: "Fox Hollow", emoji: "🦊", file: "field_fox_hollow.png", thumb: "field_fox_hollow_thumb.png" },
-    { id: "root_cave", name: "Root Cave", emoji: "🥝", file: "field_root_cave.png", thumb: "field_root_cave_thumb.png" },
-    { id: "puppy_yard", name: "Puppy Yard", emoji: "🐶", file: "field_puppy_yard.png", thumb: "field_puppy_yard_thumb.png" },
-    { id: "cat_garden", name: "Cat Garden", emoji: "🐱", file: "field_cat_garden.png", thumb: "field_cat_garden_thumb.png" },
-    { id: "orange_pond", name: "Orange Pond", emoji: "🍊", file: "field_orange_pond.png", thumb: "field_orange_pond_thumb.png" },
-    { id: "carrot_yard", name: "Carrot Yard", emoji: "🥕", file: "field_carrot_yard.png", thumb: "field_carrot_yard_thumb.png" },
+    { id: "meadow", name: "Meadow",  emoji: "", file: "field_meadow.png", thumb: "field_meadow_thumb.png" },
+    { id: "capy_spa", name: "Capy Spa", emoji: "", file: "field_capy_spa.png", thumb: "field_capy_spa_thumb.png" },
+    { id: "autumn_den", name: "Autumn Den", emoji: "", file: "field_autumn_den.png", thumb: "field_autumn_den_thumb.png" },
+    { id: "pebble_yard", name: "Pebble Yard", emoji: "", file: "field_pebble_yard.png", thumb: "field_pebble_yard_thumb.png" },
+    { id: "crystal_spring", name: "Crystal Spring", emoji: "", file: "field_crystal_spring.png", thumb: "field_crystal_spring_thumb.png" },
+    { id: "plank_fort", name: "Plank Fort", emoji: "", file: "field_plank_fort.png", thumb: "field_plank_fort_thumb.png" },
+    { id: "charm_nest", name: "Charm Nest", emoji: "", file: "field_charm_nest.png", thumb: "field_charm_nest_thumb.png" },
+    { id: "lily_pond", name: "Lily Pond", emoji: "", file: "field_lily_pond.png", thumb: "field_lily_pond_thumb.png" },
+    { id: "fox_hollow", name: "Fox Hollow", emoji: "", file: "field_fox_hollow.png", thumb: "field_fox_hollow_thumb.png" },
+    { id: "root_cave", name: "Root Cave", emoji: "", file: "field_root_cave.png", thumb: "field_root_cave_thumb.png" },
+    { id: "puppy_yard", name: "Puppy Yard", emoji: "", file: "field_puppy_yard.png", thumb: "field_puppy_yard_thumb.png" },
+    { id: "cat_garden", name: "Cat Garden", emoji: "", file: "field_cat_garden.png", thumb: "field_cat_garden_thumb.png" },
+    { id: "orange_pond", name: "Orange Pond", emoji: "", file: "field_orange_pond.png", thumb: "field_orange_pond_thumb.png" },
+    { id: "carrot_yard", name: "Carrot Yard", emoji: "", file: "field_carrot_yard.png", thumb: "field_carrot_yard_thumb.png" },
   ];
   const FIELD_IDS = FIELDS.map((f) => f.id);
 

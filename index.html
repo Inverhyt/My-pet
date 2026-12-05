@@ -12,7 +12,7 @@
     <link rel="preload" href="fonts/baloo2-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/lexend-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/lexend-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/style.css?v=45-regions">
 </head>
 <body>
   <div id="app">
@@ -23,37 +23,37 @@
         <div class="who">
           <div class="name-row">
             <div class="pet-name" id="petName">My Pet</div>
-            <button type="button" id="journalBtn" class="journal-btn hidden" title="Journal">📖</button>
+            <button type="button" id="journalBtn" class="journal-btn hidden" title="Journal">Journal</button>
           </div>
-          <div class="mood" id="petMood">😊 Happy</div>
+          <div class="mood" id="petMood">Happy</div>
         </div>
 <div class="sky-chip" id="skyChip" title="Day">
           <img id="skyIcon" alt="" width="24" height="24">
           <img id="wxIcon" class="hidden" alt="" width="24" height="24">
         </div>
         <div class="stats">
-          <span id="hearts" title="Friendship">💗 0</span>
-          <span id="coinMark" title="Today's coin">🪙</span>
-          <button type="button" id="testBtn" class="test-btn hidden" title="Add 10 hearts">🧪 Test</button>
+          <span id="hearts" title="Friendship">Hearts 0</span>
+          <span id="coinMark" title="Today's coin">Coin</span>
+          <button type="button" id="testBtn" class="test-btn hidden" title="Add 10 hearts">Test</button>
         </div>
       </header>
       <div id="toast"></div>
       <div id="bubble" class="hidden"></div>
-      <button type="button" id="petPrev" class="pet-arrow left hidden" aria-label="Last pet">⬅️</button>
-      <button type="button" id="petNext" class="pet-arrow right hidden" aria-label="Next pet">➡️</button>
+      <button type="button" id="petPrev" class="pet-arrow left hidden" aria-label="Last pet">←</button>
+      <button type="button" id="petNext" class="pet-arrow right hidden" aria-label="Next pet">→</button>
       <div id="petDots" class="pet-dots hidden"></div>
       <div id="slotPane" class="slot-pane hidden">
         <div class="slot-card" id="slotCard"></div>
       </div>
       <nav class="toolbar" id="toolbar">
 
-        <button data-act="brush" type="button"><span class="e">🪮</span><span class="w">Brush</span></button>
-        <button data-act="bath" type="button"><span class="e">🛁</span><span class="w">Bath</span></button>
-        <button data-act="play" type="button"><span class="e">🛝</span><span class="w">Play</span></button>
-        <button data-act="treat" type="button"><span class="e">🍪</span><span class="w">Treat</span></button>
-        <button data-act="photo" type="button"><span class="e">📷</span><span class="w">Photo</span></button>
-        <button data-act="looks" type="button"><span class="e">👕</span><span class="w">Looks</span></button>
-        <button data-act="friend" type="button"><span class="e">👋</span><span class="w">Friend</span></button>
+        <button data-act="brush" type="button"><span class="w">Brush</span></button>
+        <button data-act="bath" type="button"><span class="w">Bath</span></button>
+        <button data-act="play" type="button"><span class="w">Play</span></button>
+        <button data-act="treat" type="button"><span class="w">Treat</span></button>
+        <button data-act="photo" type="button"><span class="w">Photo</span></button>
+        <button data-act="looks" type="button"><span class="w">Looks</span></button>
+        <button data-act="friend" type="button"><span class="w">Friend</span></button>
       </nav>
     </div>
 
@@ -61,9 +61,9 @@
       <div class="paper" id="adoptPaper">
         <div class="paper-doodle" aria-hidden="true"></div>
         <img class="paper-seal" src="assets/seal.png?v=43" alt="">
-        <h1>📜 Adopt</h1>
+        <h1>Adopt</h1>
         <p class="lead">A new friend.</p>
-        <div class="paper-date">🎂 Birthday <span id="adoptDate">Today</span></div>
+        <div class="paper-date">Birthday <span id="adoptDate">Today</span></div>
 
         <div class="species-row" id="speciesRow"></div>
         <div class="soon-label">Coming soon</div>
@@ -88,7 +88,7 @@
 
         <label class="name-label" for="nameInput">Name</label>
         <input id="nameInput" type="text" maxlength="24" placeholder="Biscuit" autocomplete="off" spellcheck="false">
-        <button type="button" class="big" id="adoptBtn">💗 Adopt</button>
+        <button type="button" class="big" id="adoptBtn">Adopt</button>
         <div id="stampFx" class="stamp-fx hidden">
           <img class="stamp-seal" src="assets/seal.png?v=43" alt="">
         </div>
@@ -99,8 +99,8 @@
     <div id="looks" class="overlay hidden">
       <div class="card">
         <div class="looks-tabs" role="tablist">
-          <button type="button" class="tab on" id="tabLooks">👕 Looks</button>
-          <button type="button" class="tab" id="tabField">🌿 Field</button>
+          <button type="button" class="tab on" id="tabLooks">Looks</button>
+          <button type="button" class="tab" id="tabField">Field</button>
         </div>
         <div id="looksPane">
           <h2>Looks</h2>
@@ -109,7 +109,7 @@
           <div id="looksColors" class="looks-colors"></div>
         </div>
         <div id="fieldPane" class="hidden">
-          <h2>🌿 Field</h2>
+          <h2>Field</h2>
           <p class="lead">Pick a field.</p>
           <div id="fieldGrid" class="field-grid"></div>
         </div>
@@ -138,7 +138,7 @@
 
     <div id="friend" class="overlay hidden">
       <div class="card">
-        <h2>👋 Friend visits</h2>
+        <h2>Friend visits</h2>
         <p><a href="places.html#adventures">Adventure House</a></p>
         <p><a href="places.html#park">Park</a></p>
         <button type="button" class="big ghost" id="friendClose">Close</button>
@@ -147,14 +147,14 @@
 
     <div id="journal" class="overlay hidden">
       <div class="card journal-card">
-        <h2>📖 Journal</h2>
+        <h2>Journal</h2>
         <div class="j-head">
           <div class="j-name" id="jName">My Pet</div>
           <div class="j-meta" id="jMeta"></div>
         </div>
         <h3>Milestones</h3>
         <ul id="jMiles" class="j-miles"></ul>
-        <h3>📷 Photos</h3>
+        <h3>Photos</h3>
         <div id="jAlbum" class="j-album"></div>
         <button type="button" class="big ghost" id="journalClose">Close</button>
       </div>
@@ -162,7 +162,7 @@
 
     <div id="bday" class="overlay hidden">
       <div class="card bday-card">
-        <div class="bday-emoji">🎂</div>
+        <div class="bday-emoji"></div>
         <h2 id="bdayTitle">Happy birthday!</h2>
         <p class="lead" id="bdayLead"></p>
         <p class="bday-bonus" id="bdayBonus"></p>
@@ -175,11 +175,11 @@
 
     <div id="bath" class="overlay hidden">
       <div class="card bath-card">
-        <h2>🛁 Bath</h2>
-        <p class="lead" id="bathHint">Scrub the wool 🧼</p>
+        <h2>Bath</h2>
+        <p class="lead" id="bathHint">Scrub the wool </p>
         <div class="meter" aria-label="Clean">
           <div class="meter-track"><div id="bathFill" class="meter-fill"></div></div>
-          <div class="meter-label" id="bathLabel">🧼 Soap</div>
+          <div class="meter-label" id="bathLabel">Soap</div>
         </div>
         <div id="bathSheepWrap" class="bath-wrap">
           <div class="tub"></div>
@@ -191,8 +191,8 @@
           <canvas id="bathFx"></canvas>
         </div>
         <div class="bath-actions">
-          <button type="button" class="big hidden" id="bathRinse">🚿 Rinse</button>
-          <button type="button" class="big hidden" id="bathDry">🌬️ Dry</button>
+          <button type="button" class="big hidden" id="bathRinse">Rinse</button>
+          <button type="button" class="big hidden" id="bathDry">Dry</button>
         </div>
       </div>
     </div>
@@ -200,11 +200,11 @@
 
     <div id="brush" class="overlay hidden">
       <div class="card bath-card">
-        <h2>🪮 Brush</h2>
+        <h2>Brush</h2>
         <p class="lead" id="brushHint">Brush the burrs</p>
         <div class="meter" aria-label="Fluffy">
           <div class="meter-track"><div id="fluffFill" class="meter-fill fluff-fill"></div></div>
-          <div class="meter-label" id="fluffLabel">☁️ Fluffy 0%</div>
+          <div class="meter-label" id="fluffLabel">Fluffy 0%</div>
         </div>
         <div id="brushWrap" class="bath-wrap brush-wrap">
           <div id="brushActor" class="bath-actor">
@@ -220,7 +220,7 @@
 
     <div id="boot">
       <div class="boot-card">
-        <div class="boot-sheep">🐑</div>
+        <div class="boot-sheep"></div>
         <div>My Pet</div>
       </div>
     </div>
@@ -239,9 +239,9 @@
   <script src="vendor/phaser.min.js"></script>
   <script src="js/api.js?v=43"></script>
   <script src="js/species.js?v=43"></script>
-  <script src="js/color.js?v=43"></script>
+  <script src="js/color.js?v=45-regions"></script>
   <script src="js/world.js?v=43"></script>
   <script src="js/pets.js?v=43"></script>
-  <script src="js/game.js?v=44-portraits"></script>
+  <script src="js/game.js?v=45-regions"></script>
 </body>
 </html>

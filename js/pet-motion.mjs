@@ -13,11 +13,31 @@ const tints = {
   dusk: { name: "Dusk", color: "#70677d", filter: "hue-rotate(208deg) saturate(.60) brightness(.84)" },
 };
 
+const portraitSources = new Map();
+function loadPortrait(path) {
+  if (!portraitSources.has(path)) {
+    const image = new Image();
+    image.src = path;
+    portraitSources.set(path, image.decode().then(() => image).catch(error => {
+      portraitSources.delete(path);
+      throw error;
+    }));
+  }
+  return portraitSources.get(path);
+}
+
 export function paintPet(img, pet) {
-  img.src = art(MyPetSpecies.of(pet).id);
-  const legacy = { cream: "honey", peach: "rose", blush: "rose", moss: "sage", lavender: "lilac", ink: "dusk" };
-  const tint = pet.tint || legacy[pet.wool] || "natural";
-  img.style.filter = tints[tint]?.filter || "none";
+  const species = MyPetSpecies.of(pet);
+  const path = art(species.id);
+  img.src = path;
+  img.style.filter = tints[pet.tint]?.filter || "none";
+  if (!species.colorSlots.some(slot => pet.dye?.[slot.key]?.custom ||
+      (pet[slot.key] && pet[slot.key] !== species.defaults[slot.key]))) return;
+  Promise.all([loadPortrait(path), loadPortrait("assets/dye/" + species.id + "-portrait.png")])
+    .then(([portrait, mask]) => {
+      img.src = MyPetColor.recolorPetImage(portrait, pet, species.id, mask).toDataURL();
+      img.style.filter = "none";
+    }).catch(() => { /* Keep the original portrait if an image cannot load. */ });
 }
 
 const poses = {
@@ -110,14 +130,24 @@ export class PetActor {
         crown.alt = "";
         wear.append(crown);
       } else {
-        wear.textContent = { bow: "🎀", hat: "🎩", witch: "🧙", party: "🎉" }[costume] || "";
+        const file = { bow: "costume_bow", hat: "costume_hat", witch: "costume_witch", party: "party_hat" }[costume];
+        if (file) {
+          const item = new Image();
+          item.alt = "";
+          item.src = "assets/" + file + ".png";
+          wear.append(item);
+        }
       }
       this.body.append(wear);
     }
     if (pet.collar) {
       const collar = document.createElement("span");
       collar.className = "sprite-face";
-      collar.textContent = "🔔";
+      const bell = new Image();
+      bell.src = "assets/costume_collar.png";
+      bell.alt = "";
+      bell.width = 20;
+      collar.append(bell);
       this.body.append(collar);
     }
   }

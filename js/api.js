@@ -4,9 +4,9 @@ const MyPetApi = (() => {
   const KEY = "mypet-static-v1";
   const TEST_GUILD = "1496914996444135565";
   const UNLOCKS = [
-    { id: "crown", at: 8, name: "Flower crown", emoji: "🌸" },
-    { id: "bow", at: 16, name: "Bow", emoji: "🎀" },
-    { id: "hat", at: 28, name: "Little hat", emoji: "🎩" },
+    { id: "crown", at: 8, name: "Flower crown", emoji: "" },
+    { id: "bow", at: 16, name: "Bow", emoji: "" },
+    { id: "hat", at: 28, name: "Little hat", emoji: "" },
   ];
   const CARE = new Set(["eat","drink","nap","pet","brush","bath","play","flower","treat"]);
 

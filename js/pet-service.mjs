@@ -117,7 +117,7 @@ export function createPetService(catalog) {
         throw new Error(pet.name + " is still away.");
       }
       const list = visitors().filter(visitor => visitor.id !== userId);
-      list.push({ id: userId, name: pet.name, species: pet.species, expires: Date.now() + 18_000 });
+      list.push({ id: userId, name: pet.name, species: pet.species, wool: pet.wool, face: pet.face, eyes: pet.eyes, dye: pet.dye, expires: Date.now() + 18_000 });
       set(parkKey, list);
       return parkList(list);
     }),

@@ -331,6 +331,8 @@ body.bathing { overflow: hidden; }
 }
 .bath-actor.fluffy .actor-sheep { filter: contrast(1.02) brightness(1.05); transform: scale(1.1); transform-origin: 50% 100%; }
 .brush-heart {
+  width: 20px; height: 20px;
+  background: url("../assets/heart.png") center / contain no-repeat;
   position: absolute;
   font-size: 22px;
   pointer-events: none;
@@ -599,6 +601,7 @@ body.sky-day .topbar {
   box-shadow: 0 2px 0 var(--line);
   flex-shrink: 0;
 }
+.journal-btn { width: auto; padding: 0 6px; font: inherit; }
 .journal-btn:active { transform: translateY(2px); box-shadow: none; }
 
 .pet-arrow {
@@ -934,7 +937,7 @@ body > .confetti { position: fixed; inset: 0; z-index: 9999; }
 }
 
 @media (max-width: 500px) {
-  .journal-btn { width: 48px; height: 48px; font-size: 1.45rem; }
+  .journal-btn { height: 48px; }
   .pet-arrow { width: 58px; height: 58px; }
   .paper h1 { font-size: 1.55rem; }
   .paper { padding: 14px 10px 14px; }

@@ -2,9 +2,9 @@ import { PetActor } from "./pet-motion.mjs?v=44";
 import { button, byId, element, petTile } from "./pet-ui.mjs?v=44";
 
 const stops = {
-  stump: { name: "hopped on the stump", x: 27, y: 72, motion: "hop", emoji: "✨" },
-  flowers: { name: "sniffed the flowers", x: 20, y: 52, motion: "sniff", emoji: "🌼" },
-  stream: { name: "splashed in the stream", x: 82, y: 38, motion: "splash", emoji: "💦" },
+  stump: { name: "hopped on the stump", x: 27, y: 72, motion: "hop", emoji: "" },
+  flowers: { name: "sniffed the flowers", x: 20, y: 52, motion: "sniff", emoji: "" },
+  stream: { name: "splashed in the stream", x: 82, y: 38, motion: "splash", emoji: "" },
 };
 const parkPositions = [
   [49, 71], [64, 64], [37, 64], [72, 83], [55, 84], [34, 84], [56, 50], [77, 63],
@@ -61,7 +61,7 @@ export function createPark({ service, state, away, notify }) {
           byId("parkHint").textContent = visitor.name + " " + name + ".";
         } else {
           const petting = reaction.action === "pet";
-          record.actor.react(petting ? "happy" : "hop", petting ? "♥" : "✨");
+          record.actor.react(petting ? "happy" : "hop", petting ? "" : "");
           byId("parkHint").textContent = petting
             ? reaction.name + " sent " + visitor.name + " a little affection."
             : reaction.name + " played with " + visitor.name + ".";
@@ -114,7 +114,7 @@ export function createPark({ service, state, away, notify }) {
     const pet = visits.find(visitor => visitor.id === selected);
     if (pet && visitor) {
       const actions = element("div", "actions");
-      for (const [label, act] of [["♥ Pet " + pet.name, "pet"], ["✨ Play together", "play"]]) {
+      for (const [label, act] of [[" Pet " + pet.name, "pet"], [" Play together", "play"]]) {
         const choice = button(label, () => run(() => service.play(pet.id, act)), "action-button");
         choice.disabled = busy;
         choice.dataset.parkFocus = "action-" + act;

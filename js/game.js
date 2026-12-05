@@ -76,8 +76,8 @@ function assetUrl(path) {
     sleep: { x: -20, y: -35 },
   };
   const EXTRA_UNLOCKS = [
-    { id: "collar", at: 12, name: "Bell", emoji: "🔔" },
-    { id: "witch", at: 40, name: "Witch hat", emoji: "🧙" },
+    { id: "collar", at: 12, name: "Bell", emoji: "" },
+    { id: "witch", at: 40, name: "Witch hat", emoji: "" },
   ];
   const STATIC_SAVE = "mypet-static-v1";
   // Tappable park toys, in field pixels.
@@ -206,7 +206,7 @@ function assetUrl(path) {
       ],
       fronts: [{ key: "front_pebble_rock", x: 188, y: 325, base: 352 }],
       plays: [
-        { id: "seesaw", kind: "seesaw", x: 275, y: 773, r: 110, stand: { x: 280, y: 640 }, msg: "See-saw! 🪵" },
+        { id: "seesaw", kind: "seesaw", x: 275, y: 773, r: 110, stand: { x: 280, y: 640 }, msg: "See-saw! " },
       ],
       start: { x: 512, y: 500 },
     },
@@ -246,8 +246,8 @@ function assetUrl(path) {
       ],
       fronts: [{ key: "front_rat_pot", x: 770, y: 192, base: 352 }],
       plays: [
-        { id: "post", kind: "climb", x: 285, y: 240, r: 80, stand: { x: 330, y: 440 }, steps: [{ x: 300, y: 300 }, { x: 279, y: 206 }], say: "I can see everything!", msg: "Top of the post! 🐀" },
-        { id: "box", kind: "sniff", x: 405, y: 712, r: 50, stand: { x: 488, y: 770 }, msg: "Sniff sniff 🐀" },
+        { id: "post", kind: "climb", x: 285, y: 240, r: 80, stand: { x: 330, y: 440 }, steps: [{ x: 300, y: 300 }, { x: 279, y: 206 }], say: "I can see everything!", msg: "Top of the post! " },
+        { id: "box", kind: "sniff", x: 405, y: 712, r: 50, stand: { x: 488, y: 770 }, msg: "Sniff sniff " },
       ],
       start: { x: 512, y: 520 },
     },
@@ -268,8 +268,8 @@ function assetUrl(path) {
       ],
       fronts: [{ key: "front_crow_nest", x: 694, y: 255, base: 300 }],
       plays: [
-        { id: "perch", kind: "perch", x: 300, y: 270, r: 95, stand: { x: 395, y: 420 }, top: { x: 328, y: 292 }, msg: "Caw! 🌳" },
-        { id: "shiny", kind: "shiny", x: 285, y: 735, r: 80, stand: { x: 335, y: 800 }, coin: { x: 290, y: 778 }, msg: "Shiny treasure! ✨" },
+        { id: "perch", kind: "perch", x: 300, y: 270, r: 95, stand: { x: 395, y: 420 }, top: { x: 328, y: 292 }, msg: "Caw! " },
+        { id: "shiny", kind: "shiny", x: 285, y: 735, r: 80, stand: { x: 335, y: 800 }, coin: { x: 290, y: 778 }, msg: "Shiny treasure! " },
       ],
       start: { x: 512, y: 520 },
     },
@@ -289,8 +289,8 @@ function assetUrl(path) {
       ],
       fronts: [{ key: "front_duck_box", x: 722, y: 720, base: 778 }],
       plays: [
-        { id: "swim", kind: "swim", x: 760, y: 290, r: 105, stand: { x: 705, y: 405 }, in: { x: 708, y: 345 }, pts: [{ x: 760, y: 305 }, { x: 805, y: 325 }, { x: 725, y: 312 }, { x: 748, y: 335 }], crop: 40, msg: "Paddle paddle 🦆" },
-        { id: "slide", kind: "slide", x: 265, y: 705, r: 85, stand: { x: 175, y: 778 }, steps: [{ x: 195, y: 718 }, { x: 228, y: 660 }], end: { x: 335, y: 768 }, off: { x: 372, y: 792 }, msg: "Weee! 🛝" },
+        { id: "swim", kind: "swim", x: 760, y: 290, r: 105, stand: { x: 705, y: 405 }, in: { x: 708, y: 345 }, pts: [{ x: 760, y: 305 }, { x: 805, y: 325 }, { x: 725, y: 312 }, { x: 748, y: 335 }], crop: 40, msg: "Paddle paddle " },
+        { id: "slide", kind: "slide", x: 265, y: 705, r: 85, stand: { x: 175, y: 778 }, steps: [{ x: 195, y: 718 }, { x: 228, y: 660 }], end: { x: 335, y: 768 }, off: { x: 372, y: 792 }, msg: "Weee! " },
       ],
       start: { x: 512, y: 520 },
     },
@@ -312,7 +312,7 @@ function assetUrl(path) {
       ],
       fronts: [{ key: "front_fox_log", x: 622, y: 340, base: 385 }],
       plays: [
-        { id: "dig", kind: "dig", x: 300, y: 300, r: 85, stand: { x: 320, y: 385 }, dirt: { x: 250, y: 308 }, msg: "Dig dig! 🦊" },
+        { id: "dig", kind: "dig", x: 300, y: 300, r: 85, stand: { x: 320, y: 385 }, dirt: { x: 250, y: 308 }, msg: "Dig dig! " },
       ],
       start: { x: 512, y: 520 },
     },
@@ -332,8 +332,8 @@ function assetUrl(path) {
       ],
       fronts: [{ key: "front_kiwi_cave", x: 148, y: 202, base: 370 }],
       plays: [
-        { id: "log", kind: "climb", x: 255, y: 705, r: 85, stand: { x: 390, y: 772 }, steps: [{ x: 330, y: 718 }, { x: 245, y: 686 }], say: "top of the log!", msg: "Log climber! 🥝" },
-        { id: "pond", kind: "sit", x: 745, y: 305, r: 90, stand: { x: 745, y: 425 }, in: { x: 745, y: 360 }, crop: 36, msg: "Pond time 💧" },
+        { id: "log", kind: "climb", x: 255, y: 705, r: 85, stand: { x: 390, y: 772 }, steps: [{ x: 330, y: 718 }, { x: 245, y: 686 }], say: "top of the log!", msg: "Log climber! " },
+        { id: "pond", kind: "sit", x: 745, y: 305, r: 90, stand: { x: 745, y: 425 }, in: { x: 745, y: 360 }, crop: 36, msg: "Pond time " },
       ],
       start: { x: 512, y: 520 },
     },
@@ -353,8 +353,8 @@ function assetUrl(path) {
       ],
       fronts: [{ key: "front_dog_house", x: 186, y: 156, base: 358 }, { key: "front_dog_pool", x: 664, y: 292, base: 384 }, { key: "front_dog_bowls", x: 680, y: 699, base: 746 }],
       plays: [
-        { id: "pool", kind: "pool", x: 762, y: 310, r: 95, stand: { x: 760, y: 420 }, in: { x: 745, y: 368 }, pts: [{ x: 805, y: 366 }, { x: 712, y: 370 }, { x: 765, y: 365 }], shake: true, msg: "Splash! 💦" },
-        { id: "toy", kind: "toy", x: 290, y: 715, r: 85, stand: { x: 318, y: 775 }, ball: { x: 245, y: 690 }, bone: { x: 370, y: 750 }, msg: "Good dog! 🎾" },
+        { id: "pool", kind: "pool", x: 762, y: 310, r: 95, stand: { x: 760, y: 420 }, in: { x: 745, y: 368 }, pts: [{ x: 805, y: 366 }, { x: 712, y: 370 }, { x: 765, y: 365 }], shake: true, msg: "Splash! " },
+        { id: "toy", kind: "toy", x: 290, y: 715, r: 85, stand: { x: 318, y: 775 }, ball: { x: 245, y: 690 }, bone: { x: 370, y: 750 }, msg: "Good dog! " },
       ],
       start: { x: 512, y: 520 },
     },
@@ -374,8 +374,8 @@ function assetUrl(path) {
       ],
       fronts: [{ key: "front_cat_bed", x: 668, y: 190, base: 366 }, { key: "front_cat_bowls", x: 684, y: 699, base: 746 }],
       plays: [
-        { id: "yarn", kind: "yarn", x: 258, y: 760, r: 50, stand: { x: 320, y: 790 }, msg: "Got the yarn! 🧶" },
-        { id: "post", kind: "post", x: 287, y: 255, r: 75, stand: { x: 338, y: 340 }, top: { x: 287, y: 186 }, msg: "Scritch scratch 🐾" },
+        { id: "yarn", kind: "yarn", x: 258, y: 760, r: 50, stand: { x: 320, y: 790 }, msg: "Got the yarn! " },
+        { id: "post", kind: "post", x: 287, y: 255, r: 75, stand: { x: 338, y: 340 }, top: { x: 287, y: 186 }, msg: "Scritch scratch " },
       ],
       start: { x: 512, y: 520 },
     },
@@ -403,7 +403,7 @@ function assetUrl(path) {
       ],
       fronts: [{ key: "front_capy_bed", x: 690, y: 318, base: 360 }],
       plays: [
-        { id: "swim", kind: "swim", x: 520, y: 700, r: 200, stand: { x: 545, y: 530 }, in: { x: 540, y: 630 }, pts: [{ x: 400, y: 680 }, { x: 500, y: 730 }, { x: 620, y: 700 }, { x: 450, y: 720 }], crop: 0, msg: "Splash splash 🍊" },
+        { id: "swim", kind: "swim", x: 520, y: 700, r: 200, stand: { x: 545, y: 530 }, in: { x: 540, y: 630 }, pts: [{ x: 400, y: 680 }, { x: 500, y: 730 }, { x: 620, y: 700 }, { x: 450, y: 720 }], crop: 0, msg: "Splash splash " },
       ],
       start: { x: 512, y: 480 },
     },
@@ -424,8 +424,8 @@ function assetUrl(path) {
       ],
       fronts: [{ key: "front_sheep_bed", x: 675, y: 718, base: 800 }],
       plays: [
-        { id: "slide", kind: "slide", x: 260, y: 500, r: 100, stand: { x: 230, y: 580 }, steps: [{ x: 220, y: 520 }, { x: 250, y: 470 }], end: { x: 385, y: 550 }, off: { x: 420, y: 575 }, msg: "Weee! 🛝" },
-        { id: "rocks", kind: "climb", x: 270, y: 700, r: 90, stand: { x: 360, y: 785 }, steps: [{ x: 300, y: 740 }, { x: 250, y: 700 }, { x: 285, y: 655 }], say: "top of the rocks!", msg: "Rocky climb! 🪨" },
+        { id: "slide", kind: "slide", x: 260, y: 500, r: 100, stand: { x: 230, y: 580 }, steps: [{ x: 220, y: 520 }, { x: 250, y: 470 }], end: { x: 385, y: 550 }, off: { x: 420, y: 575 }, msg: "Weee! " },
+        { id: "rocks", kind: "climb", x: 270, y: 700, r: 90, stand: { x: 360, y: 785 }, steps: [{ x: 300, y: 740 }, { x: 250, y: 700 }, { x: 285, y: 655 }], say: "top of the rocks!", msg: "Rocky climb! " },
       ],
       start: { x: 512, y: 520 },
     },
@@ -680,13 +680,6 @@ function assetUrl(path) {
     if (window.MyPetSpecies) return MyPetSpecies.noseOf(pet || (state && state.pet), pose);
     return { x: -44, y: pose === "happy" ? -70 : -66 };
   }
-  function recolorPet(img, colors, pet) {
-    if (!img || !window.MyPetColor) return null;
-    const who = pet || (state && state.pet);
-    const sp = who && who.species;
-    if (MyPetColor.recolorPetImage) return MyPetColor.recolorPetImage(img, colors || petColors(), sp);
-    return MyPetColor.recolorSheepImage(img, colors || petColors());
-  }
   const COLOR_IMG = {};
   function loadColorImg(file, cb) {
     const existing = COLOR_IMG[file];
@@ -715,10 +708,12 @@ function assetUrl(path) {
   }
   // Use the donor's single portrait for standing and walking. Pebble's
   // action frames carry the contact points for care, swimming and play.
-  function portraitFrame(frame, pose, species) {
-    if (pose !== "idle" && !/^walk[1-4]$/.test(pose)) return frame;
+  function coloredFrame(frame, pose, species, colors) {
+    const standing = pose === "idle" || /^walk[1-4]$/.test(pose);
+    const mask = COLOR_IMG["dye/" + species + "-" + (standing ? "portrait" : pose) + ".png"];
+    if (!standing) return MyPetColor.recolorPetImage(frame, colors, species, mask);
     const portrait = COLOR_IMG["trails/" + species + ".webp"];
-    if (!portrait || !portrait.naturalWidth) return frame;
+    if (!portrait || !portrait.naturalWidth) return MyPetColor.recolorPetImage(frame, colors, species);
     const canvas = document.createElement("canvas");
     canvas.width = frame.width;
     canvas.height = frame.height;
@@ -732,7 +727,7 @@ function assetUrl(path) {
       ctx.translate(canvas.width, 0);
       ctx.scale(-1, 1);
     }
-    ctx.drawImage(portrait, (canvas.width - w) / 2, canvas.height - h, w, h);
+    ctx.drawImage(MyPetColor.recolorPetImage(portrait, colors, species, mask), (canvas.width - w) / 2, canvas.height - h, w, h);
     return canvas;
   }
   function sheepCanvas(pose, pet) {
@@ -740,7 +735,7 @@ function assetUrl(path) {
     const im = COLOR_IMG[file];
     if (!im || !im.naturalWidth || !window.MyPetColor) return null;
     const species = MyPetSpecies.of(pet || (state && state.pet)).id;
-    return recolorPet(portraitFrame(im, pose, species), petColors(pet), pet);
+    return coloredFrame(im, pose, species, petColors(pet));
   }
   function sheepDataUrl(pose, pet) {
     const c = sheepCanvas(pose, pet);
@@ -756,12 +751,12 @@ function assetUrl(path) {
   }
   function preloadColorImages(done) {
     const speciesFiles = Object.keys(MyPetSpecies.SPECIES).filter(id => MyPetSpecies.SPECIES[id].ready)
-      .map(id => "trails/" + id + ".webp");
+      .flatMap(id => ["trails/" + id + ".webp", ...["portrait", "eat", "drink", "happy", "sleep"].map(pose => "dye/" + id + "-" + pose + ".png")]);
     posePrefixes().forEach((pre) => {
       SHEEP_KEYS.forEach((k) => speciesFiles.push(pre + "_" + k + ".png"));
     });
     ["swim1", "swim2", "swim3", "swim4"].forEach((k) => speciesFiles.push("capy_" + k + ".png"));
-    const files = speciesFiles.concat([
+    const files = speciesFiles.concat(["swim1", "swim2", "swim3", "swim4"].map(pose => "dye/capybara-" + pose + ".png"), [
       "costume_crown.png", "costume_bow.png", "costume_hat.png", "costume_witch.png", "costume_collar.png",
     ]);
     let left = files.length;
@@ -825,7 +820,7 @@ function assetUrl(path) {
       if (prefix === "capy") ["swim1", "swim2", "swim3", "swim4"].forEach((k) => paintKeys.push(k));
       paintKeys.forEach((k) => {
         const base = sc._baseImgs[k];
-        if (base) paint(k, recolorPet(portraitFrame(base, k, spId), petColors()));
+        if (base) paint(k, coloredFrame(base, k, spId, petColors()));
       });
       const map = { crown: "costume_crown", bow: "costume_bow", hat: "costume_hat", witch: "costume_witch", collar: "costume_collar" };
       Object.keys(map).forEach((id) => {
@@ -911,8 +906,8 @@ function assetUrl(path) {
   function renderHud() {
     if (!state || !state.pet) return;
     $("petName").textContent = state.pet.name;
-    $("hearts").textContent = "💗 " + state.pet.friendship;
-    $("coinMark").textContent = state.coin_today ? "🪙 today" : "🪙";
+    $("hearts").textContent = "Hearts " + state.pet.friendship;
+    $("coinMark").textContent = state.coin_today ? "Coin today" : "Coin";
     $("coinMark").title = state.coin_today ? "You already got today's coin" : "Care once today for 1 coin";
     updateMood();
   }
@@ -921,8 +916,8 @@ function assetUrl(path) {
     const el = $("petMood");
     if (!el) return;
     const asleep = pasture && pasture.mode === "sleep";
-    if (asleep) el.textContent = "😴 Sleepy";
-    else el.textContent = "😊 Happy";
+    if (asleep) el.textContent = " Sleepy";
+    else el.textContent = " Happy";
   }
 
   function allowedFieldIds(pet) {
@@ -1058,7 +1053,7 @@ function assetUrl(path) {
     } else if (grantedExtra.length) {
       noteUnlocks(res, grantedExtra);
     } else {
-      toast("+" + n + " 💗");
+      toast("+" + n + " hearts");
       blip("unlock");
     }
   }
@@ -1068,7 +1063,7 @@ function assetUrl(path) {
     if (!petAllowsLooks(state.pet)) return;
     grantStaticUnlocks();
     if (on && !(state.pet.unlocked || []).includes("collar")) {
-      toast("Need 💗 12");
+      toast("Hearts needed: 12");
       return;
     }
     state.pet.collar = on ? "collar" : null;
@@ -1105,12 +1100,12 @@ function assetUrl(path) {
     if (lead) lead.textContent = "Care for your pet to unlock these.";
     const unlocked = (pet && pet.unlocked) || [];
     const items = [
-      { id: null, name: "No look", emoji: "✨", img: assetUrl("assets/sheep_idle.png"), at: 0, slot: "costume" },
-      { id: "crown", name: "Flower crown", emoji: "🌸", img: assetUrl("assets/look_crown.png"), at: 8, slot: "costume" },
-      { id: "collar", name: "Bell", emoji: "🔔", img: assetUrl("assets/look_collar.png"), at: 12, slot: "collar" },
-      { id: "bow", name: "Bow", emoji: "🎀", img: assetUrl("assets/look_bow.png"), at: 16, slot: "costume" },
-      { id: "hat", name: "Little hat", emoji: "🎩", img: assetUrl("assets/look_hat.png"), at: 28, slot: "costume" },
-      { id: "witch", name: "Witch hat", emoji: "🧙", img: assetUrl("assets/look_witch.png"), at: 40, slot: "costume" },
+      { id: null, name: "No look", emoji: "", img: assetUrl("assets/sheep_idle.png"), at: 0, slot: "costume" },
+      { id: "crown", name: "Flower crown", emoji: "", img: assetUrl("assets/look_crown.png"), at: 8, slot: "costume" },
+      { id: "collar", name: "Bell", emoji: "", img: assetUrl("assets/look_collar.png"), at: 12, slot: "collar" },
+      { id: "bow", name: "Bow", emoji: "", img: assetUrl("assets/look_bow.png"), at: 16, slot: "costume" },
+      { id: "hat", name: "Little hat", emoji: "", img: assetUrl("assets/look_hat.png"), at: 28, slot: "costume" },
+      { id: "witch", name: "Witch hat", emoji: "", img: assetUrl("assets/look_witch.png"), at: 40, slot: "costume" },
     ];
     for (const it of items) {
       const have = it.id === null || unlocked.includes(it.id);
@@ -1122,13 +1117,13 @@ function assetUrl(path) {
       btn.className = "look" + (have ? "" : " locked") + (equipped ? " equipped" : "");
       btn.innerHTML = `<img src="${it.img}" alt="">
         <span>${it.emoji} ${it.name}</span>
-        <span class="need">${have ? (it.id === null ? "Always" : "Unlocked") : "💗 " + it.at}</span>`;
+        <span class="need">${have ? (it.id === null ? "Always" : "Unlocked") : "Hearts " + it.at}</span>`;
       if (have) {
         btn.addEventListener("click", async () => {
           if (it.slot === "collar") {
             const on = !(state.pet && state.pet.collar === "collar");
             await setCollar(on);
-            toast(on ? "Cute! 🔔" : "Bell off");
+            toast(on ? "Cute! " : "Bell off");
             blip("click");
             return;
           }
@@ -1157,7 +1152,7 @@ function assetUrl(path) {
       loadColorImg(idleFile, () => { paintLookPreviews(); renderLooksColors(); });
       return;
     }
-    const sheep = recolorPet(sheepIm, petColors());
+    const sheep = coloredFrame(sheepIm, "idle", currentSpecies().id, petColors());
     const grid = $("looksGrid");
     if (!grid) return;
     const btns = grid.querySelectorAll(".look");
@@ -1300,9 +1295,9 @@ function assetUrl(path) {
       const bars = document.createElement("div");
       bars.className = "dye-bars";
       [
-        { cls: "dye-hue", emoji: "🌈", name: "Hue", min: 0, max: 360, val: Math.round((model.dye[slot.key] && model.dye[slot.key].h) || 0) },
-        { cls: "dye-sat", emoji: "💧", name: "Sat", min: 0, max: 100, val: Math.round(((model.dye[slot.key] && model.dye[slot.key].s) || 0) * 100) },
-        { cls: "dye-lit", emoji: "🌗", name: "Light", min: 0, max: 100, val: Math.round(((model.dye[slot.key] && model.dye[slot.key].l) || 0.5) * 100) },
+        { cls: "dye-hue", emoji: "", name: "Hue", min: 0, max: 360, val: Math.round((model.dye[slot.key] && model.dye[slot.key].h) || 0) },
+        { cls: "dye-sat", emoji: "", name: "Sat", min: 0, max: 100, val: Math.round(((model.dye[slot.key] && model.dye[slot.key].s) || 0) * 100) },
+        { cls: "dye-lit", emoji: "", name: "Light", min: 0, max: 100, val: Math.round(((model.dye[slot.key] && model.dye[slot.key].l) || 0.5) * 100) },
       ].forEach((bar) => {
         const labEl = document.createElement("label");
         labEl.className = "dye-bar";
@@ -1360,10 +1355,10 @@ function assetUrl(path) {
     const unlocked = pet.unlocked || [];
     const rows = [];
     if (petAllowsLooks(pet) && pet.costume && unlocked.includes(pet.costume)) {
-      rows.push({ id: pet.costume, label: ({ crown: "🌸 Crown", bow: "🎀 Bow", hat: "🎩 Hat", witch: "🧙 Hat" }[pet.costume] || "Color") });
+      rows.push({ id: pet.costume, label: ({ crown: " Crown", bow: " Bow", hat: " Hat", witch: " Hat" }[pet.costume] || "Color") });
     }
     if (pet.collar === "collar" && unlocked.includes("collar")) {
-      rows.push({ id: "collar", label: "🔔 Bell" });
+      rows.push({ id: "collar", label: " Bell" });
     }
     if (!rows.length) return;
     rows.forEach((row) => {
@@ -1410,8 +1405,8 @@ function assetUrl(path) {
     state.coins = res.coins;
     state.coin_today = res.pet.coin_day === res.day_key;
     if (window.MyPetRoster && state.pet) {
-      if (action === "bath") MyPetRoster.logMilestone(state.pet, "first_bath", "First bath", "🛁");
-      if (action === "brush") MyPetRoster.logMilestone(state.pet, "first_brush", "First brush", "🪮");
+      if (action === "bath") MyPetRoster.logMilestone(state.pet, "first_bath", "First bath", "");
+      if (action === "brush") MyPetRoster.logMilestone(state.pet, "first_brush", "First brush", "");
       MyPetRoster.maybeHeartMilestones(state.pet);
       persistStaticPet();
     }
@@ -1419,7 +1414,7 @@ function assetUrl(path) {
     renderHud();
     renderPetChrome();
     if (res.coin_awarded) {
-      toastWhenFree("+1 coin 🪙");
+      toastWhenFree("+1 coin ");
       blip("coin");
     }
     if ((res.new_unlocks && res.new_unlocks.length) || grantedExtra.length) {
@@ -2437,7 +2432,7 @@ function assetUrl(path) {
       this.walkTo(stand.x, stand.y, () => {
         Promise.resolve()
           .then(() => this.rideSeesaw())
-          .then(() => { this.finishPlay("See-saw! 🪵"); });
+          .then(() => { this.finishPlay("See-saw! "); });
       });
     }
 
@@ -2569,7 +2564,7 @@ function assetUrl(path) {
       this.interruptNight();
       this.walkTo(gate.stand.x, gate.stand.y, () => {
         const dest = gate.to;
-        toast(dest === "autumn_den" ? "Autumn Den 🍂" : "Back to the meadow 🌿");
+        toast(dest === "autumn_den" ? "Autumn Den " : "Back to the meadow ");
         setFieldTheme(dest, false, gate.arrive);
         busy = false;
       });
@@ -2604,7 +2599,7 @@ function assetUrl(path) {
                 this.place(land.x, land.y);
                 this._hopping = false;
                 this.puffLeaves(land.x, land.y);
-                this.finishPlay("Pounce! 🍂");
+                this.finishPlay("Pounce! ");
               },
             });
           },
@@ -2703,7 +2698,7 @@ function assetUrl(path) {
               o._carried = true;
               this.layoutCarriedOranges();
               blip("coin");
-              toast("🍊");
+              toast("");
             },
           });
         },
@@ -2882,7 +2877,7 @@ function assetUrl(path) {
 
     popRainbowCoin(wx, wy) {
       const s = this.fScale || 1;
-      const t = this.add.text(wx, wy - 8, "🪙 +5", {
+      const t = this.add.text(wx, wy - 8, " +5", {
         fontFamily: "Lexend, sans-serif",
         fontSize: Math.round(22 * (s / 0.65)) + "px",
         fontStyle: "600",
@@ -2907,7 +2902,7 @@ function assetUrl(path) {
       state.coins = (typeof state.coins === "number" ? state.coins : 0) + 5;
       markRainbowPaid(id);
       this.popRainbowCoin(hit.end.x, hit.end.y);
-      toast("+5 coins 🪙");
+      toast("+5 coins ");
       if (typeof blip === "function") blip("coin");
       renderHud();
       return true;
@@ -3116,7 +3111,7 @@ function assetUrl(path) {
         onUpdate: () => this.layoutWear(),
         onComplete: () => {
           doCare("eat").catch(() => {});
-          toast(currentFieldId() === "autumn_den" ? "Yum 🫐" : (currentFieldId() === "pebble_yard" ? "Yum 🌿" : "Yum 🥕"));
+          toast(currentFieldId() === "autumn_den" ? "Yum " : (currentFieldId() === "pebble_yard" ? "Yum " : "Yum "));
           this.goIdle();
           busy = false;
         },
@@ -3132,7 +3127,7 @@ function assetUrl(path) {
         onUpdate: () => this.layoutWear(),
         onComplete: () => {
           doCare("drink").catch(() => {});
-          toast("Sip sip 💧");
+          toast("Sip sip ");
           this.goIdle();
           busy = false;
         },
@@ -3154,7 +3149,7 @@ function assetUrl(path) {
           this.time.delayedCall(900, () => this.floatSprite("zzz", this.sheep.x + 10, this.sheep.y - 100, 1600));
           this.time.delayedCall(1800, () => this.floatSprite("zzz", this.sheep.x + 32, this.sheep.y - 86, 1400));
           blip("nap");
-          toast(currentFieldId() === "pebble_yard" ? "Sunny nap ☀️" : "Night night 😴");
+          toast(currentFieldId() === "pebble_yard" ? "Sunny nap " : "Night night ");
           doCare("nap").catch(() => {});
           const stay = !!(window.MyPetWorld && MyPetWorld.isNight());
           if (stay) {
@@ -3179,7 +3174,7 @@ function assetUrl(path) {
       this.showAnim("happy");
       this.heartBurst();
       blip("heart");
-      toast("❤️");
+      toast("");
       doCare("pet").catch(() => {});
       this.tweens.add({
         targets: this.sheep, y: this.sheep.y - 14, yoyo: true, duration: 180, repeat: 2,
@@ -3199,7 +3194,7 @@ function assetUrl(path) {
           targets: this.sheep, angle: { from: -10, to: 10 }, yoyo: true, duration: 120, repeat: 4,
           onComplete: () => { this.sheep.angle = 0; this.goIdle(); busy = false; },
         });
-        toast("A flower! 🌸");
+        toast("A flower! ");
         blip("heart");
         doCare("flower").catch(() => {});
       });
@@ -3214,7 +3209,7 @@ function assetUrl(path) {
         this.heartBurst();
         this.sparkleBurst();
         this.showAnim("happy");
-        toast("So fluffy ☁️");
+        toast("So fluffy ");
         blip("unlock");
         this.goIdle();
         busy = false;
@@ -3226,7 +3221,7 @@ function assetUrl(path) {
       this.tweens.add({ targets: sp, alpha: 0, y: y - 20, duration: 400, onComplete: () => sp.destroy() });
       if (!this._brushed && brushMode) {
         this._brushed = true;
-        doCare("brush").then(() => toast("So shiny ✨")).catch(() => {});
+        doCare("brush").then(() => toast("So shiny ")).catch(() => {});
         blip("unlock");
       }
     }
@@ -3242,7 +3237,7 @@ function assetUrl(path) {
           doCare("bath").catch(() => {});
           this.heartBurst();
           this.sparkleBurst();
-          toast("So clean ✨");
+          toast("So clean ");
           blip("unlock");
           this.goIdle();
           busy = false;
@@ -3303,7 +3298,7 @@ function assetUrl(path) {
           this.addRipple(this.sheep.x + 12, this.sheep.y + 6);
         }
         this.heartBurst();
-        toast("Splash 💧");
+        toast("Splash ");
         blip("splash");
         this.time.delayedCall(700, () => { this.goIdle(); busy = false; });
       });
@@ -3545,7 +3540,7 @@ function assetUrl(path) {
       }
       if (ok) {
         doCare("play").catch(() => {});
-        toast(p.msg || "Fun! ✨");
+        toast(p.msg || "Fun! ");
         blip("click");
       }
       this.showAnim("happy");
@@ -3564,7 +3559,7 @@ function assetUrl(path) {
         await this.hopTo(st.x, st.y, { pose: "happy", h: 12, dur: 260, face: false });
       }
       this.showAnim("idle");
-      this.showBubble("bat bat! 🧶");
+      this.showBubble("bat bat! ");
       await this.wiggle(6, 3, 80);
       this.fxPuff("heart", st.x, st.y - 70, 0, -30, 1000);
     }
@@ -3596,7 +3591,7 @@ function assetUrl(path) {
       this.fxPuff("note", st.x - 10, st.y - 80, -10, -30, 1000);
       this.faceToward(p.bone.x);
       this.showAnim("eat");
-      this.showBubble("chomp chomp 🦴");
+      this.showBubble("chomp chomp ");
       await this.bob(5, 3, 170);
     }
     async play_pool(p) {
@@ -3690,7 +3685,7 @@ function assetUrl(path) {
       await this.bob(4, 3, 160);
       if (Math.random() < 0.65) {
         this.fxPuff("treat", p.stand.x - 40, p.stand.y - 10, 6, -26, 1200, 0.9);
-        this.showBubble("crumbs! 😋");
+        this.showBubble("crumbs! ");
         await this.bob(4, 2, 150);
         this.fxPuff("heart", p.stand.x, p.stand.y - 60, 0, -30, 1000);
       } else {
@@ -3720,7 +3715,7 @@ function assetUrl(path) {
       await this.bob(4, 4, 150);
       this.fxPuff("sparkle", c.x, c.y - 10, -6, -30, 900);
       this.fxPuff("sparkle", c.x + 14, c.y - 4, 8, -26, 1000);
-      this.showBubble("ooh, shiny ✨");
+      this.showBubble("ooh, shiny ");
       await this.pWait(500);
       await this.hopTo(p.stand.x, p.stand.y, { pose: "happy", h: 18, dur: 300, face: false });
     }
@@ -3775,7 +3770,7 @@ function assetUrl(path) {
                 if (!this._hopping) return;
                 this.place(land.x, land.y);
                 this._hopping = false;
-                this.finishPlay("Hop! 🌾");
+                this.finishPlay("Hop! ");
               },
             });
           },
@@ -3797,7 +3792,7 @@ function assetUrl(path) {
             this.tweens.add({
               targets: this.sheep, x: end.x, y: end.y, duration: 650, ease: "Quad.easeIn",
               onUpdate: () => this.layoutWear(),
-              onComplete: () => this.finishPlay("Weee 🛝"),
+              onComplete: () => this.finishPlay("Weee "),
             });
           },
         });
@@ -3814,7 +3809,7 @@ function assetUrl(path) {
         this.tweens.add({
           targets: this.sheep, x: end.x, y: end.y, duration: 700,
           onUpdate: () => this.layoutWear(),
-          onComplete: () => { this._depthLock = null; this.finishPlay("Through! 🪵"); },
+          onComplete: () => { this._depthLock = null; this.finishPlay("Through! "); },
         });
       });
     }
@@ -3836,7 +3831,7 @@ function assetUrl(path) {
         doCare("treat").catch(() => {});
         this.heartBurst();
         this.time.delayedCall(200, () => this.heartBurst());
-        toast("Treat! 🍪");
+        toast("Treat! ");
         blip("heart");
         this.time.delayedCall(700, () => { this.goIdle(); busy = false; });
       });
@@ -3844,7 +3839,7 @@ function assetUrl(path) {
 
     takePhoto() {
       this.interruptNight();
-      toast("Say cheese 📷");
+      toast("Say cheese ");
       this.game.renderer.snapshot((img) => {
         const a = document.createElement("a");
         a.href = img.src;
@@ -3951,10 +3946,10 @@ function assetUrl(path) {
           this._perchedBf = bf;
           this.showAnim("happy");
           this.heartBurst();
-          toast("A friend! 🦋");
+          toast("A friend! ");
           blip("heart");
           if (window.MyPetRoster && state.pet) {
-            if (MyPetRoster.logMilestone(state.pet, "first_butterfly", "First butterfly", "🦋")) persistStaticPet();
+            if (MyPetRoster.logMilestone(state.pet, "first_butterfly", "First butterfly", "")) persistStaticPet();
           }
           this.time.delayedCall(1100, () => {
             this._perchedBf = null;
@@ -4320,8 +4315,8 @@ function assetUrl(path) {
       if (phase === "rinse" || phase === "dry" || finished) return;
       phase = "rinse";
       show(btnRinse, false);
-      setHint("Rinse the soap 🚿");
-      setLabel("💧 Clean");
+      setHint("Rinse the soap ");
+      setLabel(" Clean");
       setMeter(clean);
       if (fill) fill.style.background = "linear-gradient(90deg, #8ec8e8, #b7e3a0)";
       setCursor("rinse_cursor.png", 24, 30);
@@ -4338,8 +4333,8 @@ function assetUrl(path) {
       bubbles.forEach((b) => { b.a = 0; });
       draw();
       clearFx(".drop, .spot-sparkle");
-      setHint("Dry the wool 🌬️");
-      setLabel("☁️ Dry");
+      setHint("Dry the wool ");
+      setLabel(" Dry");
       setMeter(dry);
       if (fill) fill.style.background = "linear-gradient(90deg, #f7efe0, #f3d291)";
       setCursor("dry_cursor.png", 40, 20);
@@ -4349,7 +4344,7 @@ function assetUrl(path) {
       if (finished) return;
       dry = 100;
       setMeter(100);
-      setHint("All done ✨");
+      setHint("All done ");
       setSheepPose("happy");
       dressPreview(sheepImg, $("bathHat"), $("bathCollar"));
       if (actor) {
@@ -4455,8 +4450,8 @@ function assetUrl(path) {
     phase = "scrub";
     bubbles.length = 0;
     setMeter(0);
-    setLabel("🧼 Soap");
-    setHint("Scrub the wool 🧼");
+    setLabel(" Soap");
+    setHint("Scrub the wool ");
     if (fill) fill.style.background = "linear-gradient(90deg, #c8e8f6, #9fd4f0)";
     show(btnRinse, false);
     show(btnDry, false);
@@ -4532,7 +4527,7 @@ function assetUrl(path) {
 
     function setMeter() {
       if (meterFill) meterFill.style.width = fluff + "%";
-      if (meterLabel) meterLabel.textContent = "☁️ Fluffy " + fluff + "%";
+      if (meterLabel) meterLabel.textContent = " Fluffy " + fluff + "%";
     }
     function setHint(msg) { if (hint) hint.textContent = msg; }
     function puffAt(x, y) {
@@ -4576,7 +4571,7 @@ function assetUrl(path) {
         setTimeout(() => {
           const h = document.createElement("div");
           h.className = "brush-heart";
-          h.textContent = "❤️";
+          h.setAttribute("aria-hidden", "true");
           h.style.left = (r.width * (0.25 + Math.random() * 0.5)) + "px";
           h.style.top = (r.height * (0.2 + Math.random() * 0.35)) + "px";
           wrap.appendChild(h);
@@ -4790,7 +4785,7 @@ function assetUrl(path) {
     if (!box || !window.MyPetSpecies || !state || !state.pet) return;
     MyPetSpecies.normalizeItems(state.pet);
     box.innerHTML = "";
-    const labels = { water: "💧 Water", food: "🥕 Food", bed: "🛏️ Bed" };
+    const labels = { water: " Water", food: " Food", bed: " Bed" };
     ["water", "food", "bed"].forEach((slot) => {
       const row = document.createElement("div");
       row.className = "item-row";
@@ -4914,7 +4909,7 @@ function assetUrl(path) {
     if (!window._adoptPick) window._adoptPick = defaultAdoptPick("sheep_valais");
     const list = window.MyPetSpecies
       ? Object.keys(MyPetSpecies.SPECIES).map((id) => MyPetSpecies.SPECIES[id]).filter((s) => s.ready)
-      : [{ id: "sheep_valais", name: "Valais sheep", short: "Valais", emoji: "🐑", prefix: "sheep", ready: true }];
+      : [{ id: "sheep_valais", name: "Valais sheep", short: "Valais", emoji: "", prefix: "sheep", ready: true }];
     row.innerHTML = "";
     list.forEach((s) => {
       const b = document.createElement("button");
@@ -4929,7 +4924,7 @@ function assetUrl(path) {
         : ((window.MyPetSpecies && MyPetSpecies.of(s.id).defaults) || { wool: "white", face: "black", eyes: "white" });
       const im = COLOR_IMG[file];
       if (im && im.naturalWidth && window.MyPetColor && MyPetColor.recolorPetImage) {
-        img.src = MyPetColor.recolorPetImage(portraitFrame(im, "idle", s.id), colors, s.id).toDataURL("image/png");
+        img.src = coloredFrame(im, "idle", s.id, colors).toDataURL("image/png");
       } else {
         img.src = assetUrl("assets/" + file);
         if (!im) loadColorImg(file, renderSpeciesCards);
@@ -4974,7 +4969,7 @@ function assetUrl(path) {
       tag.textContent = "Coming soon";
       const lock = document.createElement("span");
       lock.className = "lock-mark";
-      lock.textContent = "🔒";
+      lock.textContent = "·";
       b.appendChild(lock);
       b.appendChild(img);
       b.appendChild(name);
@@ -5127,7 +5122,7 @@ function assetUrl(path) {
         const cell = document.createElement("button");
         cell.type = "button";
         cell.className = "slot-cell filled" + (here ? " here" : "");
-        cell.textContent = "🐾";
+        cell.textContent = String(i + 1);
         const name = (state.pets[i] && state.pets[i].name) || ("Pet " + (i + 1));
         cell.title = name;
         cell.setAttribute("aria-label", name);
@@ -5136,7 +5131,7 @@ function assetUrl(path) {
         const rh = document.createElement("button");
         rh.type = "button";
         rh.className = "slot-rehome";
-        rh.textContent = "🏡 Re-home";
+        rh.textContent = " Re-home";
         rh.title = "Re-home " + name;
         rh.setAttribute("aria-label", "Re-home " + name);
         rh.addEventListener("click", (ev) => { ev.stopPropagation(); openRehome(idx); });
@@ -5148,7 +5143,7 @@ function assetUrl(path) {
         cell.type = "button";
         const kind = i < unlocked ? "plus" : "lock";
         cell.className = "slot-cell " + kind + (here ? " here" : "");
-        cell.textContent = i < unlocked ? "➕" : "🔒";
+        cell.textContent = i < unlocked ? "+" : "·";
         cell.title = i < unlocked ? "Adopt" : "Locked";
         cell.addEventListener("click", () => goToSlot(n));
         grid.appendChild(cell);
@@ -5172,13 +5167,13 @@ function assetUrl(path) {
     renderSlotGrid(card, n, unlocked, max);
     if (locked) {
       const pct = Math.min(100, Math.round((have / Math.max(need, 1)) * 100));
-      const needP = document.createElement("p"); needP.className = "slot-need"; needP.textContent = "Need 💗 " + need;
+      const needP = document.createElement("p"); needP.className = "slot-need"; needP.textContent = "Hearts needed: " + need;
       const bar = document.createElement("div"); bar.className = "heart-bar"; bar.setAttribute("aria-label", "Hearts");
       const fill = document.createElement("span"); fill.style.width = pct + "%"; bar.appendChild(fill);
-      const haveP = document.createElement("p"); haveP.className = "slot-need"; haveP.textContent = "💗 " + have + " / " + need;
+      const haveP = document.createElement("p"); haveP.className = "slot-need"; haveP.textContent = "Hearts " + have + " / " + need;
       card.appendChild(needP); card.appendChild(bar); card.appendChild(haveP);
     } else {
-      const btn = document.createElement("button"); btn.type = "button"; btn.className = "big"; btn.id = "slotAdoptBtn"; btn.textContent = "💗 Adopt";
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "big"; btn.id = "slotAdoptBtn"; btn.textContent = "Adopt";
       btn.addEventListener("click", () => openAdopt());
       card.appendChild(btn);
     }
@@ -5212,13 +5207,13 @@ function assetUrl(path) {
           b.addEventListener("click", () => goToSlot(i));
         } else if (i < unlocked) {
           b.className = "pet-dot plus" + (viewSlot === n && i === n ? " on" : "");
-          b.textContent = "➕";
+          b.textContent = "+";
           b.title = "Adopt";
           b.setAttribute("aria-label", "Adopt");
           b.addEventListener("click", () => goToSlot(n));
         } else {
           b.className = "pet-dot lock";
-          b.textContent = "🔒";
+          b.textContent = "·";
           b.title = "Locked";
           b.setAttribute("aria-label", "Locked");
           b.addEventListener("click", () => goToSlot(n));
@@ -5286,14 +5281,14 @@ function assetUrl(path) {
   function showBirthday(st) {
     bdayPending = st;
     const year = st.type === "year";
-    if ($("bdayTitle")) $("bdayTitle").textContent = year ? "🎂 Happy birthday!" : "🎂 A little birthday!";
+    if ($("bdayTitle")) $("bdayTitle").textContent = year ? " Happy birthday!" : " A little birthday!";
     const name = (state.pet && state.pet.name) || "Friend";
     if ($("bdayLead")) {
       $("bdayLead").textContent = year
         ? (name + " is " + (st.years || 1) + " today.")
         : ("One more month with " + name + ".");
     }
-    if ($("bdayBonus")) $("bdayBonus").textContent = "+" + (st.bonus || 0) + " 💗";
+    if ($("bdayBonus")) $("bdayBonus").textContent = "+" + (st.bonus || 0) + " hearts";
     $("bday").classList.remove("hidden");
   }
 
@@ -5326,7 +5321,7 @@ function assetUrl(path) {
         state.pet.friendship = (state.pet.friendship || 0) + st.bonus;
       }
     }
-    MyPetRoster.logMilestone(state.pet, "bday_" + st.key, st.type === "year" ? "Birthday" : "Mini birthday", "🎂");
+    MyPetRoster.logMilestone(state.pet, "bday_" + st.key, st.type === "year" ? "Birthday" : "Mini birthday", "");
     MyPetRoster.maybeHeartMilestones(state.pet);
     const grantedExtra = grantStaticUnlocks();
     persistStaticPet();
@@ -5334,7 +5329,7 @@ function assetUrl(path) {
     renderPetChrome();
     applyBirthdayDecor(true);
     if (grantedExtra.length) noteUnlocks({}, grantedExtra);
-    toast("+" + (st.bonus || 0) + " 💗");
+    toast("+" + (st.bonus || 0) + " hearts");
     blip("heart");
   }
 
@@ -5343,7 +5338,7 @@ function assetUrl(path) {
     const p = state.pet;
     if ($("jName")) $("jName").textContent = p.name;
     const days = MyPetRoster.daysTogether(p);
-    if ($("jMeta")) $("jMeta").textContent = "🎂 " + MyPetRoster.formatShort(p.birthday) + " · Together " + days + " days";
+    if ($("jMeta")) $("jMeta").textContent = MyPetRoster.formatShort(p.birthday) + " · Together " + days + " days";
     const ul = $("jMiles");
     if (ul) {
       ul.innerHTML = "";
@@ -5356,10 +5351,10 @@ function assetUrl(path) {
       } else {
         miles.forEach((m) => {
           const li = document.createElement("li");
-          const e = document.createElement("span"); e.className = "e"; e.textContent = m.emoji || "💗";
+
           const lab = document.createElement("span"); lab.textContent = m.label;
           const when = document.createElement("span"); when.className = "when"; when.textContent = MyPetRoster.formatShort(m.date);
-          li.appendChild(e); li.appendChild(lab); li.appendChild(when);
+          li.appendChild(lab); li.appendChild(when);
           ul.appendChild(li);
         });
       }
@@ -5372,7 +5367,7 @@ function assetUrl(path) {
         const empty = document.createElement("div");
         empty.className = "j-empty";
         empty.style.gridColumn = "1 / -1";
-        empty.textContent = "No photos yet. Tap 📷 Photo.";
+        empty.textContent = "No photos yet. Tap  Photo.";
         album.appendChild(empty);
       } else {
         photos.slice().reverse().forEach((ph) => {
@@ -5472,7 +5467,7 @@ function assetUrl(path) {
         if (window.MyPetColor) MyPetColor.migratePet(pet);
         if (window.MyPetRoster) {
           MyPetRoster.normalizePet(pet);
-          MyPetRoster.logMilestone(pet, "adopted", "Came home", "💗", pet.birthday);
+          MyPetRoster.logMilestone(pet, "adopted", "Came home", "", pet.birthday);
         }
       }
       if (!Array.isArray(state.pets) || !state.pets.length) {
@@ -5492,7 +5487,7 @@ function assetUrl(path) {
         renderLooks();
         renderPetChrome();
       }
-      toast("Welcome, " + state.pet.name + " 💗");
+      toast("Welcome, " + state.pet.name + " hearts");
       blip("unlock");
       $("adoptBtn").disabled = false;
     } catch (err) {

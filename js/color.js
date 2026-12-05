@@ -1,4 +1,4 @@
-/* My Pet — wool, face, eye, and costume recolor. Free runtime tint; no extra assets. */
+/* My Pet — wool, face, eye, and costume recolor. Source-aligned pet masks and costume palettes. */
 (function (root) {
   const HUT = {
     cream:   { mid: [239, 224, 192], shadow: [200, 180, 138], light: [255, 246, 224], hex: "#EFE0C0" },
@@ -784,7 +784,7 @@
       const r = data[i], g = data[i + 1], b = data[i + 2];
       const [hh, ss, ll] = rgbToHsl(r, g, b);
       if (ll < 0.12) continue; // outline / pupils
-      if (isBlushHsl(hh, ss, ll, r, g, b)) continue;
+      if (speciesId !== "fox" && isBlushHsl(hh, ss, ll, r, g, b)) continue;
       if (isCreamHsl(hh, ss, ll)) {
         // Sparkle highlights stay white, even when they sit next to a pupil.
         if ((eyeDye || eyeRgb) && ll > 0.96 && ss < 0.22) continue;
@@ -831,7 +831,49 @@
     return src;
   }
 
-  function recolorPetImage(img, colors, species) {
+  // Each native-size dye mask stores coat, secondary color and eye coverage in RGB.
+  // Black preserves the source pixel. Art alpha is independent of dye coverage.
+  const regionMaps = new WeakMap();
+  function recolorRegions(img, colors, species, mask) {
+    const canvas = imageToCanvas(img);
+    const sp = MyPetSpecies.of(species);
+    const dyes = sp.colorSlots.map(slot => {
+      const palette = PALS[slot.pal];
+      return resolveDye(colors, slot.key, palette.map, palette.fallback);
+    });
+    if (!dyes.some(Boolean)) return canvas;
+    let regions = regionMaps.get(mask);
+    if (!regions) {
+      const map = imageToCanvas(mask);
+      regions = map.getContext("2d").getImageData(0, 0, map.width, map.height).data;
+      regionMaps.set(mask, regions);
+    }
+    const ctx = canvas.getContext("2d");
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = pixels.data;
+    sp.colorSlots.forEach((slot, index) => {
+      const dye = dyes[index];
+      if (!dye) return;
+      const channel = {wool: 0, face: 1, eyes: 2}[slot.key];
+      for (let i = 0; i < data.length; i += 4) {
+        const weight = regions[i + channel] / 255;
+        if (!weight || !data[i + 3]) continue;
+        // Compress the original light range around the selected color.
+        // Dark fur strokes and iris shading still read on a white coat.
+        const light = lum(data[i], data[i + 1], data[i + 2]) / 255;
+        const target = clamp01(dye.l);
+        const shaded = target * (.38 + .62 * Math.sqrt(light)) + (1 - target) * light * .22;
+        const tone = hslToRgb(dye.h, clamp01(dye.s), shaded);
+        for (let c = 0; c < 3; c++) data[i + c] += (tone[c] - data[i + c]) * weight;
+      }
+    });
+    ctx.putImageData(pixels, 0, 0);
+    return canvas;
+  }
+
+  function recolorPetImage(img, colors, species, mask) {
+    if (mask && mask.naturalWidth === img.width && mask.naturalHeight === img.height)
+      return recolorRegions(img, colors, species, mask);
     const id = (species && typeof species === "object") ? species.species || species.id : species;
     if (!id || id === "sheep_valais") return recolorSheepImage(img, colors);
     return recolorHueImage(img, colors, id);
