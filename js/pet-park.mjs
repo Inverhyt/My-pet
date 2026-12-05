@@ -1,5 +1,5 @@
-import { PetActor } from "./pet-motion.mjs?v=44";
-import { button, byId, element, petTile } from "./pet-ui.mjs?v=44";
+import { PetActor } from "./pet-motion.mjs?v=46";
+import { button, byId, element, petTile } from "./pet-ui.mjs?v=46";
 
 const stops = {
   stump: { name: "hopped on the stump", x: 27, y: 72, motion: "hop", emoji: "" },

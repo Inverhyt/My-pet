@@ -669,10 +669,12 @@ function assetUrl(path) {
     return out;
   }
   function headAt(pose, pet) {
+    if (window.MyPetSpecies && MyPetSpecies.of(pet || state?.pet).id === "sheep_valais") return Valais.anchor(5, "head");
     if (window.MyPetSpecies) return MyPetSpecies.headOf(pet || (state && state.pet), pose);
     return HEAD[pose] || HEAD.idle;
   }
   function neckAt(pose, pet) {
+    if (window.MyPetSpecies && MyPetSpecies.of(pet || state?.pet).id === "sheep_valais") return Valais.anchor(5, "neck");
     if (window.MyPetSpecies) return MyPetSpecies.neckOf(pet || (state && state.pet), pose);
     return NECK[pose] || NECK.idle;
   }
@@ -709,6 +711,14 @@ function assetUrl(path) {
   // Use the donor's single portrait for standing and walking. Pebble's
   // action frames carry the contact points for care, swimming and play.
   function coloredFrame(frame, pose, species, colors) {
+    if (species === "sheep_valais") {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 128;
+      const walk = /^walk([1-4])$/.exec(pose);
+      Valais.draw(canvas.getContext("2d"), Valais.sheet(colors), walk ? "walk" : pose,
+        5, walk ? (Number(walk[1]) - 1) * 2 : 0, 128);
+      return canvas;
+    }
     const standing = pose === "idle" || /^walk[1-4]$/.test(pose);
     const mask = COLOR_IMG["dye/" + species + "-" + (standing ? "portrait" : pose) + ".png"];
     if (!standing) return MyPetColor.recolorPetImage(frame, colors, species, mask);
@@ -750,7 +760,7 @@ function assetUrl(path) {
     return MyPetColor.recolorCostumeImage(im, kind, costumeColorOf(id)).toDataURL("image/png");
   }
   function preloadColorImages(done) {
-    const speciesFiles = Object.keys(MyPetSpecies.SPECIES).filter(id => MyPetSpecies.SPECIES[id].ready)
+    const speciesFiles = Object.keys(MyPetSpecies.SPECIES).filter(id => MyPetSpecies.SPECIES[id].ready && id !== "sheep_valais")
       .flatMap(id => ["trails/" + id + ".webp", ...["portrait", "eat", "drink", "happy", "sleep"].map(pose => "dye/" + id + "-" + pose + ".png")]);
     posePrefixes().forEach((pre) => {
       SHEEP_KEYS.forEach((k) => speciesFiles.push(pre + "_" + k + ".png"));
@@ -768,6 +778,21 @@ function assetUrl(path) {
     const sc = pasture;
     const spId = (state && state.pet && state.pet.species) || "sheep_valais";
     const prefix = posePrefix();
+    if (spId === "sheep_valais") {
+      const source = Valais.sheet(petColors());
+      const key = "valais-frames";
+      let texture = sc.textures.exists(key) && sc.textures.get(key);
+      if (!texture) {
+        texture = sc.textures.createCanvas(key, source.width * 2, source.height * 2);
+        for (let row = 0; row < 12; row++) {
+          for (let col = 0; col < (row === 11 ? 16 : 8); col++)
+            texture.add(row * 16 + col, 0, col * 128, row * 128, 128, 128);
+        }
+      }
+      texture.context.imageSmoothingEnabled = false;
+      texture.context.drawImage(source, 0, 0, texture.width, texture.height);
+      texture.refresh();
+    }
     if (!sc._baseImgs) sc._baseImgs = {};
     if (sc._baseSpecies !== spId) {
       sc._baseSpecies = spId;
@@ -1115,7 +1140,7 @@ function assetUrl(path) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "look" + (have ? "" : " locked") + (equipped ? " equipped" : "");
-      btn.innerHTML = `<img src="${it.img}" alt="">
+      btn.innerHTML = `<img src="${currentSpecies()?.id === "sheep_valais" ? Valais.path("portrait.png") : it.img}" alt="">
         <span>${it.emoji} ${it.name}</span>
         <span class="need">${have ? (it.id === null ? "Always" : "Unlocked") : "Hearts " + it.at}</span>`;
       if (have) {
@@ -1526,6 +1551,7 @@ function assetUrl(path) {
       this.onArrive = null;
       this.idleAt = this.time.now + 8000;
       this.facing = 1;
+      if (currentSpecies()?.id === "sheep_valais") this.showAnim("idle");
       this.wear(state.pet && state.pet.costume);
       this.wearCollar(state.pet && state.pet.collar);
       applyBirthdayDecor();
@@ -1577,6 +1603,10 @@ function assetUrl(path) {
       if (!this.sheep || !this.target || this.footX == null) return;
       const s = this.fScale;
       const sp = currentSpecies();
+      if (sp?.id === "sheep_valais") {
+        this.sheep.setPosition(this.footX, this.footY).setScale(s).setAngle(0);
+        return;
+      }
       if (this.inPoolFeet && this.inPoolFeet()) {
         this.sheep.setScale(s);
         this.sheep.x = this.footX;
@@ -1631,6 +1661,10 @@ function assetUrl(path) {
       const ang = this.sheep.angle || 0;
       const rad = ang * Math.PI / 180;
       const cos = Math.cos(rad), sin = Math.sin(rad);
+      const head = () => this.sheep.texture.key === "valais-frames"
+        ? Valais.anchor(this.sheep.frame.name, "head") : headAt(this.poseName());
+      const neck = () => this.sheep.texture.key === "valais-frames"
+        ? Valais.anchor(this.sheep.frame.name, "neck") : neckAt(this.poseName());
       const pin = (sprite, ox, oy, mul, origin, depthOff) => {
         if (!sprite) return;
         const lx = ox * sx * flip;
@@ -1650,22 +1684,21 @@ function assetUrl(path) {
       const id = this.sheep.costumeId;
       if (id && COSTUME_TEX[id] && this.costume) {
         const pose = this.poseName();
-        const head = headAt(pose);
+        const hat = head();
         const n = (pose === "sleep"
           ? (COSTUME_NUDGE_SLEEP[id] || { x: 0, y: 0 })
           : (COSTUME_NUDGE[id] || { x: 0, y: 0 }));
         const orig = COSTUME_ORIGIN[id] || { x: 0.5, y: 1 };
         const mul = COSTUME_SCALE[id] == null ? 1.08 : COSTUME_SCALE[id];
-        pin(this.costume, head.x + n.x, head.y + n.y, mul, orig, 4);
+        pin(this.costume, hat.x + n.x, hat.y + n.y, mul, orig, 4);
         this.costume.setVisible(true);
       } else if (this.costume) {
         this.costume.setVisible(false);
       }
       const cid = this.sheep.collarId;
       if (cid === "collar" && this.collar) {
-        const pose = this.poseName();
-        const neck = neckAt(pose);
-        pin(this.collar, neck.x, neck.y, 1, { x: 0.5, y: 1 }, 3);
+        const bell = neck();
+        pin(this.collar, bell.x, bell.y, 1, { x: 0.5, y: 1 }, 3);
         this.collar.setVisible(true);
       } else if (this.collar) {
         this.collar.setVisible(false);
@@ -1677,9 +1710,8 @@ function assetUrl(path) {
           && this.sheep && this.sheep.visible
           && viewSlot === state.activePet;
         if (party) {
-          const pose = this.poseName();
-          const head = headAt(pose);
-          pin(this.partyHat, head.x, head.y - 10, 1.22, { x: 0.5, y: 1 }, 5);
+          const hat = head();
+          pin(this.partyHat, hat.x, hat.y - 10, 1.22, { x: 0.5, y: 1 }, 5);
           this.partyHat.setVisible(true);
         } else {
           this.partyHat.setVisible(false);
@@ -1687,8 +1719,8 @@ function assetUrl(path) {
       }
       if (this.moodItem && this.moodItem.active) {
         if (this.mode === "idle") {
-          const head = headAt("idle");
-          pin(this.moodItem, head.x + 6, head.y + 8, 1, { x: 0.5, y: 1 }, 6);
+          const hat = head();
+          pin(this.moodItem, hat.x + 6, hat.y + 8, 1, { x: 0.5, y: 1 }, 6);
           this.moodItem.setVisible(true);
         } else {
           this.moodItem.setVisible(false);
@@ -1734,7 +1766,10 @@ function assetUrl(path) {
       this.layoutWear();
     }
 
-    setFacing(dx) {
+    setFacing(dx, dy = this.target ? this.target.y - this.footY : 0) {
+      if (currentSpecies()?.id === "sheep_valais") {
+        if (Math.hypot(dx, dy) > .1) this.valaisDir = Valais.direction(dx, dy);
+      }
       if (Math.abs(dx) >= 0.5) this._faceRight = dx > 0;
       this.applyFacing();
     }
@@ -1742,6 +1777,7 @@ function assetUrl(path) {
     applyFacing(pose) {
       if (!this.sheep) return;
       if (this._faceRight == null) this._faceRight = false;
+      if (this.sheep.texture.key === "valais-frames") { this.paintValais(); this.layoutWear(); return; }
       let want = !!this._faceRight;
       const key = pose || poseNameOf(this);
       if (poseArtFacesRight(key)) want = !want;
@@ -1784,6 +1820,14 @@ function assetUrl(path) {
 
     showAnim(key) {
       this.sheep.stop();
+      if (currentSpecies()?.id === "sheep_valais") {
+        const pose = key === "walk" && this._catching ? "run" : key;
+        this.valaisPose = pose;
+        this.valaisStart = this.time.now;
+        this.paintValais();
+        this.layoutWear();
+        return;
+      }
       if (key === "walk") {
         this.refreshWalkAnim();
         this.sheep.play("walk");
@@ -1794,6 +1838,17 @@ function assetUrl(path) {
         this.sheep.setTexture(this.textures.exists(liveKey(key)) ? liveKey(key) : key);
       }
       this.applyFacing(key);
+    }
+
+    paintValais() {
+      if (!this.textures.exists("valais-frames")) return;
+      const dir = this.valaisDir ?? 3;
+      const tick = Math.floor((this.time.now - this.valaisStart) * Valais.fps / 1000);
+      const [col, row] = Valais.cell(this.valaisPose, dir, tick);
+      const frame = row * 16 + col;
+      if (this.sheep.texture.key !== "valais-frames" || this.sheep.frame.name !== frame)
+        this.sheep.setTexture("valais-frames", frame);
+      this.sheep.setFlipX(row >= 9 && !this._faceRight);
     }
 
     inPoolAt(fx, fy) {
@@ -1833,6 +1888,11 @@ function assetUrl(path) {
     }
     syncLocomotion() {
       if (!this.sheep) return;
+      if (currentSpecies()?.id === "sheep_valais") {
+        if (this.target && this.mode === "walk" && this.sheep.texture.key !== "valais-frames") this.showAnim("walk");
+        if (this.sheep.texture.key === "valais-frames") this.paintValais();
+        return;
+      }
       const wantSwim = this.hasSwim() && this.inPoolFeet();
       const nowPool = wantSwim;
       if (this._wasInPool && !nowPool) this.dropOranges();
@@ -3914,10 +3974,13 @@ function assetUrl(path) {
       if (busy || this._catching) return;
       busy = true;
       this._catching = true;
+      this._catchActor = bf;
       bf._caught = true;
       if (bf._tween) { bf._tween.stop(); bf._tween = null; }
       const f = this.toField(bf.x, bf.y);
       this.walkTo(this.clamp(f.x), this.clampY(f.y + 10), () => {
+        if (this._catchActor !== bf) return;
+        if (currentSpecies()?.id === "sheep_valais") this.valaisDir = this._faceRight ? 2 : 6;
         this.showAnim("happy");
         this.tweens.add({
           targets: this.sheep, y: this.sheep.y - 16, yoyo: true, duration: 150, repeat: 1,
@@ -3927,6 +3990,7 @@ function assetUrl(path) {
     }
 
     landButterfly(bf) {
+      if (this._catchActor !== bf) return;
       if (!bf || !bf.active) {
         this._catching = false;
         this.goIdle();
@@ -3935,23 +3999,28 @@ function assetUrl(path) {
       }
       const s = this.fScale;
       const flip = this.sheep.flipX ? -1 : 1;
-      // Sit on the snout, just in front of the face — never in the mouth.
-      const nose = noseAt(this.poseName ? this.poseName() : "happy");
+      // Match the first chewing frame at contact. Other pets let the butterfly perch.
+      const chew = currentSpecies()?.id === "sheep_valais";
+      const nose = chew ? {x: this._faceRight ? 50 : -50, y: -84} : noseAt(this.poseName());
       const nx = this.sheep.x + nose.x * s * flip;
       const ny = this.sheep.y + nose.y * s;
       bf.setDepth(this.sheep.y + 6);
       this.tweens.add({
         targets: bf, x: nx, y: ny, duration: 280, ease: "Sine.easeOut",
         onComplete: () => {
-          this._perchedBf = bf;
-          this.showAnim("happy");
+          if (this._catchActor !== bf) return;
+          if (chew) bf.setVisible(false);
+          this._perchedBf = chew ? null : bf;
+          this.showAnim(chew ? "chew" : "happy");
           this.heartBurst();
           toast("A friend! ");
           blip("heart");
           if (window.MyPetRoster && state.pet) {
             if (MyPetRoster.logMilestone(state.pet, "first_butterfly", "First butterfly", "")) persistStaticPet();
           }
-          this.time.delayedCall(1100, () => {
+          this.time.delayedCall(chew ? 16 * 1000 / Valais.fps : 1100, () => {
+            if (this._catchActor !== bf) return;
+            if (chew && bf.active) bf.destroy();
             this._perchedBf = null;
             if (!bf.active) {
               this._catching = false;
@@ -3964,6 +4033,7 @@ function assetUrl(path) {
             this.tweens.add({
               targets: bf, x: awayX, y: awayY, alpha: 0, duration: 900, ease: "Sine.easeIn",
               onComplete: () => {
+                if (this._catchActor !== bf) return;
                 if (bf.active) bf.destroy();
                 this._catching = false;
                 this.goIdle();
@@ -4078,7 +4148,7 @@ function assetUrl(path) {
             this.footX = nx;
             this.footY = ny;
             this._stuckN = 0;
-            this.setFacing(dx);
+            this.setFacing(dx, dy);
             this.applyWalkMotion();
             this.syncLocomotion && this.syncLocomotion();
             this.layoutWear();
@@ -4131,7 +4201,7 @@ function assetUrl(path) {
             this.footX = nx;
             this.footY = ny;
             this._stuckN = 0;
-            this.setFacing(dx);
+            this.setFacing(dx, dy);
             this.applyWalkMotion();
             if (this.sheep && this.sheep.anims && this.sheep.anims.currentAnim && (this.sheep.anims.currentAnim.key === "walk" || this.sheep.anims.currentAnim.key === "swim")) {
               const cruise = 0.12 * (this.fScale || 1);
@@ -5084,6 +5154,13 @@ function assetUrl(path) {
 
   function applySceneForPet() {
     if (!pasture) return;
+    if (pasture._catching) {
+      pasture._catchActor?.destroy();
+      pasture._catchActor = pasture._perchedBf = null;
+      pasture._catching = false;
+      pasture.target = pasture.onArrive = null;
+      pasture.tweens.killTweensOf(pasture.sheep);
+    }
     applyPetLook();
     if (state.pet && state.pet.fieldTheme) setFieldTheme(state.pet.fieldTheme, true);
     if (pasture.wear) pasture.wear(state.pet && state.pet.costume);
@@ -5100,6 +5177,7 @@ function assetUrl(path) {
       if (pasture.sheep.anims) pasture.sheep.stop();
       const idle = pasture.textures.exists(liveKey("idle")) ? liveKey("idle") : "idle";
       pasture.sheep.setTexture(idle);
+      if (currentSpecies()?.id === "sheep_valais") { pasture.valaisDir = 3; pasture.showAnim("idle"); }
     }
     applyBirthdayDecor();
     if (pasture.placeCareItems) pasture.placeCareItems();
@@ -5670,6 +5748,12 @@ function assetUrl(path) {
 
   async function main() {
     bindUi();
+    try {
+      await Valais.ready;
+    } catch (err) {
+      $("boot").textContent = "Could not load the sheep artwork. Reload to try again.";
+      return;
+    }
     try {
       if (window.MyPetDiscord && !window.MYPET_TEST_MODE) {
         await MyPetDiscord.boot();

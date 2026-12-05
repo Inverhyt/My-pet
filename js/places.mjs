@@ -1,7 +1,7 @@
-import { createPetService } from "./pet-service.mjs?v=44";
-import { createAdventureHouse } from "./adventure-house.mjs?v=44";
-import { createPark } from "./pet-park.mjs?v=44";
-import { byId } from "./pet-ui.mjs?v=44";
+import { createPetService } from "./pet-service.mjs?v=46";
+import { createAdventureHouse } from "./adventure-house.mjs?v=46";
+import { createPark } from "./pet-park.mjs?v=46";
+import { byId } from "./pet-ui.mjs?v=46";
 
 const pageIds = ["adventures", "park"];
 let messageTimeout;
@@ -20,7 +20,7 @@ function requestedPage() {
 }
 
 async function boot() {
-  const response = await fetch("data/adventures.json?v=44");
+  const response = await fetch("data/adventures.json?v=46");
   if (!response.ok) throw new Error("The trail map couldn’t be loaded. Refresh to try again.");
   const catalog = await response.json();
   const service = createPetService(catalog);

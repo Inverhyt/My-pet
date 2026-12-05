@@ -1,4 +1,4 @@
-import { DAILY_HOURS, HOUR_MS, dayKey, rollTrip } from "./adventure-rules.mjs?v=44";
+import { DAILY_HOURS, HOUR_MS, dayKey, rollTrip } from "./adventure-rules.mjs?v=46";
 
 const params = new URLSearchParams(location.search);
 const previewPlayer = (params.get("preview_player") || "").slice(0, 48);

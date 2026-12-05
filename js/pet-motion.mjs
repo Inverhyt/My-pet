@@ -1,7 +1,7 @@
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 export function art(name) {
-  return "assets/trails/" + name + ".webp";
+  return name === "sheep_valais" ? Valais.path("portrait.png") : "assets/trails/" + name + ".webp";
 }
 
 const tints = {
@@ -33,7 +33,7 @@ export function paintPet(img, pet) {
   img.style.filter = tints[pet.tint]?.filter || "none";
   if (!species.colorSlots.some(slot => pet.dye?.[slot.key]?.custom ||
       (pet[slot.key] && pet[slot.key] !== species.defaults[slot.key]))) return;
-  Promise.all([loadPortrait(path), loadPortrait("assets/dye/" + species.id + "-portrait.png")])
+  Promise.all([loadPortrait(path), loadPortrait(species.id === "sheep_valais" ? Valais.path("portrait-mask.png") : "assets/dye/" + species.id + "-portrait.png")])
     .then(([portrait, mask]) => {
       img.src = MyPetColor.recolorPetImage(portrait, pet, species.id, mask).toDataURL();
       img.style.filter = "none";
@@ -96,6 +96,20 @@ export class PetActor {
     this.img.alt = "";
     this.img.draggable = false;
     paintPet(this.img, pet);
+    if (pet.species === "sheep_valais") {
+      this.dir = 3;
+      Valais.ready.then(() => {
+        if (!this.node.isConnected) return;
+        this.sheet = Valais.sheet(pet);
+        const canvas = document.createElement("canvas");
+        canvas.className = "sprite-art";
+        canvas.style.transform = "none";
+        canvas.width = canvas.height = 64;
+        this.img.replaceWith(canvas);
+        this.img = canvas;
+        this.drawValais();
+      });
+    }
     this.body.append(this.img);
     this.node = button;
     this.node.append(shadow, this.body);
@@ -108,6 +122,25 @@ export class PetActor {
     }
     layer.append(button);
     this.idle();
+  }
+
+  drawValais() {
+    cancelAnimationFrame(this.frameRequest);
+    if (!this.sheet || !this.node.isConnected) return;
+    const walking = !!this.travel;
+    const tick = Math.floor((performance.now() - (this.stepStart || 0)) * Valais.fps / 1000);
+    const pose = walking ? "walk" : "idle";
+    Valais.draw(this.img.getContext("2d"), this.sheet, pose, this.dir, tick, 64);
+    const [col, row] = Valais.cell(pose, this.dir, tick);
+    for (const [selector, kind] of [[".sprite-wear", "head"], [".sprite-face", "neck"]]) {
+      const item = this.body.querySelector(selector);
+      if (!item) continue;
+      const point = Valais.anchor(row * 16 + col, kind);
+      item.style.left = (50 + point.x / 128 * 100) + "%";
+      item.style.top = (100 + point.y / 128 * 100) + "%";
+      item.style.transform = "translate(-50%, -90%)";
+    }
+    if (walking) this.frameRequest = requestAnimationFrame(() => this.drawValais());
   }
 
   position(x, y) {
@@ -173,12 +206,17 @@ export class PetActor {
     this.motion?.cancel();
     if (x !== this.x) this.node.style.setProperty("--face", x >= this.x ? "1" : "-1");
     const duration = Math.min(1170, Math.max(360, Math.hypot(x - this.x, (y - this.y) * .9) * 20));
+    if (this.node.isConnected && this.species === "sheep_valais" && (x !== this.x || y !== this.y)) {
+      const layer = this.node.parentElement;
+      this.dir = Valais.direction((x - this.x) * layer.clientWidth, (y - this.y) * layer.clientHeight);
+    }
     if (reducedMotion.matches || !this.node.isConnected) {
       this.position(x, y);
+      if (this.sheet) this.drawValais();
       return;
     }
     const walking = gait[style || defaultGait[this.species] || "steps"];
-    this.motion = this.body.animate(walking, {
+    if (this.species !== "sheep_valais") this.motion = this.body.animate(walking, {
       duration: 165, iterations: Infinity, direction: "alternate", easing: "ease-in-out",
     });
     const going = this.node.animate([
@@ -186,11 +224,14 @@ export class PetActor {
       { left: x + "%", top: y + "%" },
     ], { duration, easing: "ease-in-out", fill: "forwards" });
     this.travel = going;
+    this.stepStart = performance.now();
+    if (this.sheet) this.drawValais();
     await going.finished.catch(() => {});
     if (this.travel !== going) return;
     this.position(x, y);
     going.cancel();
     this.travel = null;
+    if (this.sheet) this.drawValais();
     this.idle();
   }
 
@@ -213,6 +254,7 @@ export class PetActor {
   remove() {
     const active = this.travel;
     this.travel = null;
+    cancelAnimationFrame(this.frameRequest);
     active?.cancel();
     this.motion?.cancel();
     this.node.remove();

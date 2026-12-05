@@ -1,4 +1,4 @@
-import { art, paintPet } from "./pet-motion.mjs?v=44";
+import { art, paintPet } from "./pet-motion.mjs?v=46";
 
 export const byId = (id) => document.getElementById(id);
 

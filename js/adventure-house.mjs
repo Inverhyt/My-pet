@@ -1,5 +1,5 @@
-import { DAILY_HOURS } from "./adventure-rules.mjs?v=44";
-import { button, byId, dialog, element, petTile, satchelArt } from "./pet-ui.mjs?v=44";
+import { DAILY_HOURS } from "./adventure-rules.mjs?v=46";
+import { button, byId, dialog, element, petTile, satchelArt } from "./pet-ui.mjs?v=46";
 
 export function createAdventureHouse({ catalog, service, state, status, now, timeLeft, update, refresh, notify, adopt }) {
   let form = null;
