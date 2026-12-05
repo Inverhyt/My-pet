@@ -15,6 +15,8 @@
   const WOOL = {
     white:  { hex: "#FDF6E6", pal: null },
     cream:  { hex: "#F0D4A8", pal: { mid: [240, 212, 168], shadow: [210, 172, 118], light: [255, 240, 214] } },
+    oatmeal: { hex: "#D1B58D", pal: { mid: [209, 181, 141], shadow: [166, 137, 102], light: [234, 213, 180] } },
+    charcoal: { hex: "#514C48", pal: { mid: [81, 76, 72], shadow: [54, 50, 47], light: [118, 112, 106] } },
     peach:  { hex: "#EFC2A8", pal: { mid: [239, 194, 168], shadow: [210, 150, 126], light: [248, 220, 200] } },
     butter: { hex: "#E8D48C", pal: { mid: [232, 212, 140], shadow: [200, 172, 88],  light: [246, 232, 184] } },
     mist:   { hex: "#D5D8CC", pal: { mid: [213, 216, 204], shadow: [168, 176, 164], light: [236, 238, 230] } },
@@ -38,10 +40,11 @@
     moss:  { hex: "#7A9A68", rgb: [122, 154, 104] },
     berry: { hex: "#A85A6A", rgb: [168, 90, 106] },
   };
-  const WOOL_ORDER = ["white", "cream", "peach", "butter", "mist", "blush", "sky", "moss", "rust", "berry", "cocoa", "lilac"];
+  // The picker offers natural coats. WOOL also retains the palettes used by older saves.
+  const WOOL_ORDER = ["white", "oatmeal", "cocoa", "charcoal"];
   const FACE_ORDER = ["black", "brown", "cream"];
   const EYE_ORDER  = ["white", "honey", "sky", "moss", "berry"];
-  const WOOL_NAMES = { white: "White", cream: "Cream", peach: "Peach", butter: "Butter", mist: "Mist", blush: "Blush", sky: "Sky", moss: "Moss", rust: "Rust", berry: "Berry", cocoa: "Cocoa", lilac: "Lilac" };
+  const WOOL_NAMES = { white: "Ivory", oatmeal: "Oatmeal", charcoal: "Charcoal", cream: "Cream", peach: "Peach", butter: "Butter", mist: "Mist", blush: "Blush", sky: "Sky", moss: "Moss", rust: "Rust", berry: "Berry", cocoa: "Warm brown", lilac: "Lilac" };
   const FACE_NAMES = { black: "Black", brown: "Brown", cream: "Cream" };
   const EYE_NAMES  = { white: "White", honey: "Honey", sky: "Sky", moss: "Moss", berry: "Berry" };
 

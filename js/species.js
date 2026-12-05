@@ -436,7 +436,7 @@
       ready: true,
       prefix: "sheep",
       colorSlots: [
-        { key: "wool", label: "Wool", pal: "WOOL" },
+        { key: "wool", label: "Wool", pal: "WOOL", presetsOnly: true },
         { key: "face", label: "Face", pal: "FACE" },
         { key: "eyes", label: "Eyes", pal: "EYES" },
       ],

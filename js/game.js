@@ -1317,6 +1317,8 @@ function assetUrl(path) {
         rowEl.appendChild(btn);
       });
       wrap.appendChild(rowEl);
+      box.appendChild(wrap);
+      if (slot.presetsOnly) return;
       const bars = document.createElement("div");
       bars.className = "dye-bars";
       [
@@ -1351,7 +1353,6 @@ function assetUrl(path) {
       });
       wrap.appendChild(bars);
       paintDyeTracks(wrap, model.dye[slot.key]);
-      box.appendChild(wrap);
     });
   }
 
@@ -1375,6 +1376,7 @@ function assetUrl(path) {
       }
       persistStaticPet();
       applyPetLook();
+      if (currentSpecies()?.id === "sheep_valais" && ev?.key === "wool") paintLookPreviews();
       if (!(ev && ev.from === "slider")) blip("click");
     });
     const unlocked = pet.unlocked || [];
