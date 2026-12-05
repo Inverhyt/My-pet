@@ -18,6 +18,25 @@ The game uses 64 × 64 pixel cells from Denton’s Sprite Fusion exports. Animat
 | 10 | Run toward the game butterfly | 0–7 | `69458e13-5065-4ce8-81d0-44e4fdb9b22a` |
 | 11 | Chew | 0–15 | `46c0d7dd-e4bc-4871-9ecf-f8c3ec14f079` |
 
-The chew uses the east-facing source portrait `584680e7-47d6-4dc0-aa43-e6179f33e3a8` from the standing set. The PNG export supplies its original alpha channel. The game hides its butterfly on contact and plays the full chew once. Drinking uses the grazing loop. The sleeping sprite retains its native 35 × 33 pixels, centered above the foot anchor.
+The chew uses the east-facing source portrait `584680e7-47d6-4dc0-aa43-e6179f33e3a8` from the standing set. The PNG export supplies its original alpha channel. The game hides its butterfly on contact and plays the full chew once. Drinking uses the grazing loop. The sleeping cell uses output 1, enlarged uniformly around its ground contact point.
 
 Each cell in `regions.png` aligns with the same cell in `frames.png`. Red marks wool, green marks face shading and blue marks eyes. Unmarked pixels retain their source color. The southeast portrait and its mask are also exported separately for static cards. Each entry in `anchors.json` contains the native head and neck positions as `[headX, headY, neckX, neckY]`, indexed by atlas row and column.
+
+## Visible size
+
+Measure the bounding box and count opaque pixels separately for every occupied 64 × 64 cell. Compare each walk direction with its own standing view. For the curled pose, compare against the median of all eight standing views. The area after a uniform scene scale is the opaque count multiplied by the square of that scale. This catches a change in the game that an atlas-only comparison would miss.
+
+| Pose | Cells | Opaque area, median (native pixels) | Median visible width × height |
+| --- | ---: | ---: | ---: |
+| Standing | 8 | 1,791.5 | 53 × 58 |
+| Directional walks | 64 | 1,749.5 | 53 × 57 |
+| Grazing and drinking | 8 shared | 1,591.5 | 60 × 40 |
+| Running | 8 | 1,639 | 52.5 × 55 |
+| Chewing | 16 | 1,787 | 55.5 × 57 |
+| Curled asleep | 1 | 1,775 | 49 × 47 |
+
+In `6e1532f` the sleeping sheep occupied 872 native pixels. A further 0.75× nest scale reduced its effective area to 490.5 pixels, 27% of the standing median. The new pose occupies 99% of that median and is 11 pixels shorter than the median standing view. Foreshortening in the front and rear views and stride variation are preserved.
+
+The sleeping cell and its region mask use the same nearest-neighbor transform, 10/7 on both axes, around the native point (31.5, 62). The pixel row touching the ground is still 61. The head and neck anchors use that transform too. The daytime nap and nighttime sleep use the ordinary Valais field scale and the existing nest coordinates. The static sleep fallback is a 2× nearest-neighbor copy of the finished cell.
+
+[Compare the daytime and nighttime nest in the browser](size-comparison.png)

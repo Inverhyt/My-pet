@@ -2,7 +2,7 @@
 window.Valais = (() => {
   const dirNames = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
   const fps = 8;
-  const path = file => "assets/valais/" + file + "?v=48";
+  const path = file => "assets/valais/" + file + "?v=49";
   const load = file => {
     const image = new Image();
     image.src = path(file);

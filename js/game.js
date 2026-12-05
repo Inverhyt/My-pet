@@ -3528,7 +3528,7 @@ function assetUrl(path) {
         if (s.nap.flip != null) this._faceRight = !!s.nap.flip;
         this.showAnim(s.nap.pose || "sleep");
         this.cropBottom(s.nap.crop || 0);
-        if (s.nap.scale && this.sheep && this.fScale) {
+        if (s.nap.scale && this.sheep && this.fScale && currentSpecies()?.id !== "sheep_valais") {
           this._napScale = s.nap.scale;
           this.sheep.setScale(this.fScale * s.nap.scale);
         }
