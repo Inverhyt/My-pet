@@ -2,7 +2,7 @@
 window.Valais = (() => {
   const dirNames = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
   const fps = 8;
-  const path = file => "assets/valais/" + file + "?v=46";
+  const path = file => "assets/valais/" + file + "?v=48";
   const load = file => {
     const image = new Image();
     image.src = path(file);
@@ -19,6 +19,9 @@ window.Valais = (() => {
     images = [frames, regions];
     anchors = positions;
   });
+  function forEachFrame(visit) {
+    anchors.forEach((row, y) => row.forEach((_, x) => visit(x, y)));
+  }
   function anchor(frame, kind) {
     const points = anchors[Math.floor(frame / 16)][frame % 16];
     const i = kind === "head" ? 0 : 2;
@@ -41,7 +44,7 @@ window.Valais = (() => {
     if (pose === "run") return [tick % 8, 10];
     if (pose === "chew") return [Math.min(15, tick), 11];
     if (pose === "eat" || pose === "drink") return [tick % 8, 9];
-    if (pose === "sleep") return [4, 9];
+    if (pose === "sleep") return [8, 9];
     return [dir, 0];
   }
   function draw(ctx, src, pose, dir, tick, size) {
@@ -50,5 +53,5 @@ window.Valais = (() => {
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(src, col * 64, row * 64, 64, 64, 0, 0, size, size);
   }
-  return {ready, path, sheet, direction, cell, draw, anchor, fps, dirNames};
+  return {ready, path, sheet, direction, cell, draw, anchor, forEachFrame, fps, dirNames};
 })();

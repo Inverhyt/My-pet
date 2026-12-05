@@ -14,9 +14,10 @@ The game uses 64 × 64 pixel cells from Denton’s Sprite Fusion exports. Animat
 | 7 | Walk W | 0–7 | `f80a7c63-612a-40f5-9146-91c1fc7e49e3` |
 | 8 | Walk NW | 0–7 | `d89e77bf-0837-4004-9b78-d4e27bc4454e` |
 | 9 | Graze | 0–7 | `f17b3337-1e6e-48ba-99bd-200427a65bb8` |
+| 9, column 8 | Sleep | Output 1, single pose | `96424d4e-9115-4761-8655-b7b274b30cdb` |
 | 10 | Run toward the game butterfly | 0–7 | `69458e13-5065-4ce8-81d0-44e4fdb9b22a` |
 | 11 | Chew | 0–15 | `46c0d7dd-e4bc-4871-9ecf-f8c3ec14f079` |
 
-The chew uses the east-facing source portrait `584680e7-47d6-4dc0-aa43-e6179f33e3a8` from the standing set. The PNG export supplies its original alpha channel. The game hides its butterfly on contact and plays the full chew once. Drinking uses the grazing loop. Sleep holds a lowered grazing frame.
+The chew uses the east-facing source portrait `584680e7-47d6-4dc0-aa43-e6179f33e3a8` from the standing set. The PNG export supplies its original alpha channel. The game hides its butterfly on contact and plays the full chew once. Drinking uses the grazing loop. The sleeping sprite retains its native 35 × 33 pixels, centered above the foot anchor.
 
 Each cell in `regions.png` aligns with the same cell in `frames.png`. Red marks wool, green marks face shading and blue marks eyes. Unmarked pixels retain their source color. The southeast portrait and its mask are also exported separately for static cards. Each entry in `anchors.json` contains the native head and neck positions as `[headX, headY, neckX, neckY]`, indexed by atlas row and column.

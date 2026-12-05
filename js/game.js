@@ -784,10 +784,9 @@ function assetUrl(path) {
       let texture = sc.textures.exists(key) && sc.textures.get(key);
       if (!texture) {
         texture = sc.textures.createCanvas(key, source.width * 2, source.height * 2);
-        for (let row = 0; row < 12; row++) {
-          for (let col = 0; col < (row === 11 ? 16 : 8); col++)
-            texture.add(row * 16 + col, 0, col * 128, row * 128, 128, 128);
-        }
+        Valais.forEachFrame((col, row) => {
+          texture.add(row * 16 + col, 0, col * 128, row * 128, 128, 128);
+        });
       }
       texture.context.imageSmoothingEnabled = false;
       texture.context.drawImage(source, 0, 0, texture.width, texture.height);
